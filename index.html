@@ -10,6 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Marck+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --white: #ffffff;
+      --black: #141414;
+      --muted: #7a7a7a;
+      --white-muted: rgba(255, 255, 255, 0.72);
+      --shadow-soft: rgba(20, 20, 20, 0.14);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -19,9 +27,9 @@
     html, body {
       width: 100%;
       min-height: 100%;
-      background: #ffffff;
+      background: var(--white);
       overflow-x: hidden;
-      color: #1d1d1d;
+      color: var(--black);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
@@ -37,7 +45,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      background: #ffffff;
+      background: var(--white);
       overflow: hidden;
     }
 
@@ -50,7 +58,7 @@
       min-height: 56dvh;
       overflow: hidden;
       border-radius: 0 0 50% 50% / 0 0 26% 26%;
-      background: #1a1a1a;
+      background: var(--black);
       line-height: 0;
     }
 
@@ -82,7 +90,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      background: #ffffff;
+      background: var(--white);
       gap: clamp(8px, 1.8vw, 16px);
     }
 
@@ -95,12 +103,12 @@
       font-size: clamp(1.55rem, 7vw, 4.8rem);
       letter-spacing: 0.07em;
       padding-left: 0.07em;
-      color: #1b1b1b;
+      color: var(--black);
       text-align: center;
     }
 
     .names-line .amp {
-      color: #555555;
+      color: var(--muted);
       padding: 0 0.04em;
     }
 
@@ -109,7 +117,7 @@
       width: min(88vw, 340px);
       margin-left: auto;
       margin-right: auto;
-      background: #ffffff;
+      background: var(--white);
       padding: 0 4px;
       display: flex;
       flex-direction: column;
@@ -130,7 +138,7 @@
       appearance: none;
       width: 100%;
       height: 1.6px;
-      background: #1a1a1a;
+      background: var(--black);
       outline: none;
       border-radius: 2px;
       cursor: pointer;
@@ -143,20 +151,20 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: #2c2c2c;
+      background: var(--black);
       cursor: pointer;
       border: 0;
-      box-shadow: 0 0 0 2px #ffffff;
+      box-shadow: 0 0 0 2px var(--white);
     }
 
     .progress-input::-moz-range-thumb {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: #2c2c2c;
+      background: var(--black);
       cursor: pointer;
       border: 0;
-      box-shadow: 0 0 0 2px #ffffff;
+      box-shadow: 0 0 0 2px var(--white);
     }
 
     .player-controls {
@@ -180,12 +188,12 @@
       border: 0;
       background: transparent;
       cursor: pointer;
-      color: #1e1e1e;
+      color: var(--black);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 6px;
-      transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+      transition: transform 0.25s ease;
       line-height: 0;
     }
 
@@ -200,35 +208,27 @@
       fill: currentColor;
     }
 
-    .ctrl-btn.active-mode {
-      color: #111111;
-      opacity: 1;
-    }
-
-    .ctrl-btn:not(.active-mode) {
-      opacity: 0.7;
-    }
-
+    /* Центральная кнопка Play/Pause — строго тот же чёрный цвет */
     .ctrl-play {
       width: 46px;
       height: 46px;
       border-radius: 50%;
-      background: #2b2b2b;
-      color: #ffffff;
+      background: var(--black);
+      color: var(--white);
       padding: 0;
-      transition: transform 0.25s ease, background-color 0.25s ease;
+      transition: transform 0.25s ease;
       justify-self: center;
     }
 
     .ctrl-play:hover {
-      background: #111111;
+      background: var(--black);
       transform: scale(1.06);
     }
 
     .ctrl-play svg {
       width: 20px;
       height: 20px;
-      fill: #ffffff;
+      fill: var(--white);
     }
 
     .music-hint {
@@ -236,7 +236,7 @@
       font-weight: 300;
       font-size: clamp(0.66rem, 1.9vw, 0.78rem);
       letter-spacing: 0.03em;
-      color: #9a9a9a;
+      color: var(--muted);
       text-align: center;
       margin-top: -4px;
       line-height: 1.2;
@@ -273,7 +273,7 @@
       font-size: clamp(1.65rem, 5.6vw, 3.4rem);
       letter-spacing: 0.12em;
       line-height: 1.2;
-      color: #1f1f1f;
+      color: var(--black);
     }
 
     .invite-text {
@@ -282,7 +282,7 @@
       font-size: clamp(0.86rem, 2.3vw, 1.15rem);
       line-height: 1.68;
       letter-spacing: 0.015em;
-      color: #2b2b2b;
+      color: var(--black);
       max-width: 36em;
       margin-top: clamp(2px, 1vw, 8px);
     }
@@ -303,7 +303,7 @@
       font-size: clamp(1.65rem, 5.6vw, 3.4rem);
       letter-spacing: 0.12em;
       line-height: 1.2;
-      color: #1f1f1f;
+      color: var(--black);
       text-align: center;
       margin-bottom: clamp(14px, 2.6vw, 24px);
     }
@@ -321,7 +321,7 @@
       font-size: clamp(0.82rem, 2.2vw, 1.15rem);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #4a4a4a;
+      color: var(--muted);
       text-align: center;
     }
 
@@ -342,7 +342,7 @@
       font-family: 'Montserrat', system-ui, sans-serif;
       font-weight: 300;
       font-size: clamp(0.85rem, 2.3vw, 1.2rem);
-      color: #242424;
+      color: var(--black);
     }
 
     .day.empty {
@@ -360,7 +360,7 @@
       margin: auto;
       width: clamp(30px, 7.2vw, 46px);
       height: clamp(28px, 6.7vw, 43px);
-      fill: #111111;
+      fill: var(--black);
       z-index: 0;
       pointer-events: none;
       transform-origin: center;
@@ -369,14 +369,14 @@
     .day.highlight .day-num {
       position: relative;
       z-index: 1;
-      color: #ffffff;
+      color: var(--white);
       font-weight: 400;
     }
 
     /* ================= БЛОК ЛОКАЦИЯ ================= */
     .location-section {
       width: 100%;
-      background: #ffffff;
+      background: var(--white);
       padding:
         clamp(40px, 7vw, 84px)
         clamp(16px, 4.5vw, 40px)
@@ -400,14 +400,14 @@
       font-size: clamp(1.65rem, 5.6vw, 3.4rem);
       letter-spacing: 0.12em;
       line-height: 1.2;
-      color: #1f1f1f;
+      color: var(--black);
       margin-bottom: clamp(16px, 3vw, 28px);
     }
 
     .location-photo-wrap {
       width: 100%;
       overflow: hidden;
-      background: #1a1a1a;
+      background: var(--black);
       margin-bottom: clamp(18px, 3.4vw, 30px);
     }
 
@@ -427,7 +427,7 @@
       font-weight: 400;
       font-size: clamp(1.15rem, 3.8vw, 1.75rem);
       letter-spacing: 0.04em;
-      color: #1f1f1f;
+      color: var(--black);
       line-height: 1.25;
       margin-bottom: clamp(8px, 1.6vw, 14px);
     }
@@ -437,7 +437,7 @@
       font-weight: 300;
       font-size: clamp(0.82rem, 2.4vw, 1rem);
       line-height: 1.55;
-      color: #4a4a4a;
+      color: var(--muted);
       max-width: 28em;
       margin-bottom: clamp(18px, 3.4vw, 30px);
     }
@@ -448,26 +448,26 @@
       justify-content: center;
       width: 100%;
       padding: clamp(12px, 2.4vw, 18px) clamp(16px, 3vw, 24px);
-      background: #2c2622;
-      color: #ffffff;
+      background: var(--black);
+      color: var(--white);
       text-decoration: none;
       font-family: 'Montserrat', system-ui, sans-serif;
       font-weight: 300;
       font-size: clamp(0.82rem, 2.4vw, 1.02rem);
       letter-spacing: 0.03em;
       line-height: 1.2;
-      transition: background-color 0.3s ease, transform 0.3s ease;
+      transition: transform 0.3s ease;
     }
 
     .location-btn:hover {
-      background: #1b1714;
+      background: var(--black);
       transform: translateY(-1px);
     }
 
-    /* ================= НОВЫЙ БЛОК: ТАЙМИНГ ДНЯ (ЧЁРНЫЙ БИЛЕТ НА БЕЛОМ ФОНЕ) ================= */
+    /* ================= БЛОК ТАЙМИНГ ДНЯ ================= */
     .timing-section {
       width: 100%;
-      background: #ffffff;
+      background: var(--white);
       padding:
         clamp(36px, 7vw, 80px)
         clamp(16px, 4.5vw, 40px)
@@ -479,8 +479,8 @@
     .timing-card {
       position: relative;
       width: min(90vw, 460px);
-      background: #141414; /* чёрный цвет билета */
-      color: #f5f5f3;
+      background: var(--black);
+      color: var(--white);
       padding:
         clamp(48px, 10vw, 78px)
         clamp(26px, 7vw, 52px)
@@ -488,11 +488,10 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 20px 46px var(--shadow-soft);
       overflow: hidden;
     }
 
-    /* Полукруглый вырез сверху (цвет фона страницы) */
     .timing-card::before {
       content: "";
       position: absolute;
@@ -500,13 +499,12 @@
       left: 50%;
       width: clamp(84px, 26vw, 128px);
       height: clamp(42px, 13vw, 64px);
-      background: #ffffff;
+      background: var(--white);
       border-radius: 0 0 999px 999px;
       transform: translate(-50%, -50%);
       pointer-events: none;
     }
 
-    /* Полукруглый вырез снизу */
     .timing-card::after {
       content: "";
       position: absolute;
@@ -514,13 +512,12 @@
       left: 50%;
       width: clamp(84px, 26vw, 128px);
       height: clamp(42px, 13vw, 64px);
-      background: #ffffff;
+      background: var(--white);
       border-radius: 999px 999px 0 0;
       transform: translate(-50%, 50%);
       pointer-events: none;
     }
 
-    /* Заголовок TIMING / ТАЙМИНГ ДНЯ */
     .timing-title {
       width: 100%;
       text-align: center;
@@ -530,11 +527,10 @@
       font-size: clamp(1.7rem, 6.2vw, 3.3rem);
       letter-spacing: 0.08em;
       line-height: 1.1;
-      color: #f5f5f3;
+      color: var(--white);
       margin-bottom: clamp(22px, 5vw, 40px);
     }
 
-    /* Список событий */
     .timing-list {
       width: 100%;
       display: flex;
@@ -555,7 +551,7 @@
       font-weight: 400;
       font-size: clamp(0.98rem, 2.9vw, 1.25rem);
       letter-spacing: 0.03em;
-      color: #ffffff;
+      color: var(--white);
       line-height: 1.25;
       margin-bottom: 3px;
     }
@@ -565,7 +561,7 @@
       font-weight: 300;
       font-size: clamp(0.82rem, 2.4vw, 1.02rem);
       letter-spacing: 0.015em;
-      color: #c9c9c6;
+      color: var(--white-muted);
       line-height: 1.35;
     }
 
@@ -659,7 +655,6 @@
       animation: fadeUpSmall 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
     }
 
-    /* Анимации блока тайминга */
     .js .anim-timing-card {
       transform: scale(0.95) translateY(26px);
     }
@@ -849,7 +844,7 @@
               </svg>
             </button>
 
-            <button type="button" class="ctrl-btn active-mode" id="repeatBtn" aria-label="Повтор">
+            <button type="button" class="ctrl-btn" id="repeatBtn" aria-label="Повтор">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M17 2l4 4-4 4V7H7a3 3 0 00-3 3v1H2v-1a5 5 0 015-5h10V2zM7 22l-4-4 4-4v3h10a3 3 0 003-3v-1h2v1a5 5 0 01-5 5H7v3z"/>
               </svg>
@@ -943,7 +938,7 @@
 
   </main>
 
-  <!-- БЛОК ЛОКАЦИЯ НА БЕЛОМ ФОНЕ -->
+  <!-- БЛОК ЛОКАЦИЯ -->
   <section class="location-section" aria-label="Локация">
     <div class="location-inner">
 
@@ -975,7 +970,7 @@
     </div>
   </section>
 
-  <!-- НОВЫЙ БЛОК: ТАЙМИНГ ДНЯ -->
+  <!-- БЛОК ТАЙМИНГ ДНЯ -->
   <section class="timing-section" aria-label="Тайминг дня">
     <div class="timing-card anim anim-timing-card">
 

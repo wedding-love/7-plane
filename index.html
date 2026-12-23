@@ -363,6 +363,7 @@
       z-index: 0;
       pointer-events: none;
       transform-origin: center;
+      animation: heartPulse 1.6s ease-in-out infinite;
     }
 
     .day.highlight .day-num {
@@ -370,6 +371,11 @@
       z-index: 1;
       color: var(--white);
       font-weight: 400;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
     }
 
     /* ================= БЛОК ЛОКАЦИЯ ================= */
@@ -924,7 +930,7 @@
       -webkit-user-drag: none;
     }
 
-    /* ================= НОВЫЙ БЛОК: АНКЕТА ГОСТЯ ================= */
+    /* ================= БЛОК: АНКЕТА ГОСТЯ ================= */
     .rsvp-section {
       width: 100%;
       background: var(--white);
@@ -941,6 +947,19 @@
       display: flex;
       flex-direction: column;
       text-align: left;
+    }
+
+    .rsvp-title {
+      width: 100%;
+      text-align: center;
+      font-family: 'Cormorant', Georgia, serif;
+      font-weight: 300;
+      text-transform: uppercase;
+      font-size: clamp(1.65rem, 5.6vw, 3.4rem);
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+      color: var(--black);
+      margin-bottom: clamp(22px, 4vw, 36px);
     }
 
     .rsvp-deadline {
@@ -1089,7 +1108,7 @@
       min-height: 1.2em;
     }
 
-    /* ================= НОВЫЙ БЛОК: КОНТАКТЫ И ОБРАТНЫЙ ОТСЧЁТ ================= */
+    /* ================= БЛОК: КОНТАКТЫ И ОБРАТНЫЙ ОТСЧЁТ ================= */
     .contacts-section {
       width: 100%;
       background: var(--white);
@@ -1206,254 +1225,20 @@
       padding-top: 1px;
     }
 
-    /* ================= АНИМАЦИИ ================= */
+    /* ================= ЕДИНАЯ АНИМАЦИЯ ДЛЯ ВСЕХ ТЕКСТОВ И ФОТО ================= */
     .js .anim {
       opacity: 0;
-    }
-
-    .js .anim-names {
-      transform: translateX(-28px);
-      clip-path: inset(0 100% 0 0);
-    }
-    .js .anim-names.in-view {
-      animation: revealLeftToRight 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .js .anim-heading-block {
       transform: translateY(26px);
-      clip-path: inset(0 0 100% 0);
-    }
-    .js .anim-heading-block.in-view {
-      animation: headingReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .js .anim-text {
-      transform: translateY(22px);
-    }
-    .js .anim-text.in-view {
-      animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+      transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--i, 0) * 0.035s);
+      will-change: opacity, transform;
     }
 
-    .js .anim-cal-month {
-      transform: translateY(14px);
-    }
-    .js .anim-cal-month.in-view {
-      animation: fadeUpSmall 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .js .anim-weekday {
-      transform: translateY(10px);
-    }
-    .js .anim-weekday.in-view {
-      animation: fadeUpSmall 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.05s);
-    }
-
-    .js .anim-day {
-      transform: translateY(8px) scale(0.92);
-    }
-    .js .anim-day.in-view {
-      animation: dayAppear 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.022s);
-    }
-
-    .js .anim-heart {
-      transform: scale(0.2);
-      opacity: 0;
-    }
-    .js .anim-heart.in-view {
-      animation:
-        heartPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 0.022s + 0.15s) forwards,
-        heartPulse 1.5s ease-in-out calc(var(--i, 0) * 0.022s + 1.05s) infinite;
-    }
-
-    .js .anim-loc-title {
-      transform: translateY(18px);
-    }
-    .js .anim-loc-title.in-view {
-      animation: fadeUpSmall 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .js .anim-loc-photo {
-      transform: scale(0.96) translateY(20px);
-      clip-path: inset(0 0 100% 0);
-    }
-    .js .anim-loc-photo.in-view {
-      animation: locPhotoReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
-    }
-
-    .js .anim-loc-info {
-      transform: translateY(18px);
-    }
-    .js .anim-loc-info.in-view {
-      animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
-    }
-
-    .js .anim-loc-btn {
-      transform: translateY(16px);
-    }
-    .js .anim-loc-btn.in-view {
-      animation: fadeUpSmall 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
-    }
-
-    .js .anim-timing-header {
-      transform: translateY(16px);
-    }
-    .js .anim-timing-header.in-view {
-      animation: fadeUpSmall 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .js .anim-timing-line {
-      opacity: 0;
-    }
-    .js .anim-timing-line.in-view {
-      animation: fadeIn 1.6s ease 0.15s forwards;
-    }
-
-    .js .anim-timing-item {
-      transform: translateY(18px);
-    }
-    .js .anim-timing-item.in-view {
-      animation: fadeUpSmall 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.22s + 0.25s);
-    }
-
-    .js .anim-dc-title {
-      transform: translateY(16px);
-    }
-    .js .anim-dc-title.in-view {
-      animation: fadeUpSmall 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .js .anim-dc-text {
-      transform: translateY(16px);
-    }
-    .js .anim-dc-text.in-view {
-      animation: fadeUpSmall 1s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
-    }
-
-    .js .anim-dc-circle {
-      transform: scale(0.6);
-    }
-    .js .anim-dc-circle.in-view {
-      animation: circlePop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.1s + 0.3s);
-    }
-
-    .js .anim-dc-note {
-      transform: translateY(14px);
-    }
-    .js .anim-dc-note.in-view {
-      animation: fadeUpSmall 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
-    }
-
-    .js .anim-dc-refs {
-      transform: translateY(18px);
-    }
-    .js .anim-dc-refs.in-view {
-      animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
-    }
-
-    .js .anim-dc-dots {
-      transform: translateY(10px);
-    }
-    .js .anim-dc-dots.in-view {
-      animation: fadeUpSmall 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
-    }
-
-    .js .anim-wish-title {
-      transform: translateY(16px);
-    }
-    .js .anim-wish-title.in-view {
-      animation: fadeUpSmall 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .js .anim-wish-block {
-      transform: translateY(18px);
-    }
-    .js .anim-wish-block.in-view {
-      animation: fadeUpSmall 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.22s + 0.2s);
-    }
-
-    .js .anim-bottom-arch {
-      transform: scale(0.97) translateY(24px);
-    }
-    .js .anim-bottom-arch.in-view {
-      animation: bottomArchReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    /* Анкета и контакты */
-    .js .anim-rsvp-item {
-      transform: translateY(18px);
-    }
-    .js .anim-rsvp-item.in-view {
-      animation: fadeUpSmall 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.16s + 0.1s);
-    }
-
-    .js .anim-contacts-item {
-      transform: translateY(18px);
-    }
-    .js .anim-contacts-item.in-view {
-      animation: fadeUpSmall 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.18s + 0.1s);
-    }
-
-    @keyframes revealLeftToRight {
-      0% { opacity: 0; transform: translateX(-28px); clip-path: inset(0 100% 0 0); }
-      100% { opacity: 1; transform: translateX(0); clip-path: inset(0 0 0 0); }
-    }
-
-    @keyframes headingReveal {
-      0% { opacity: 0; transform: translateY(26px); clip-path: inset(0 0 100% 0); }
-      100% { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
-    }
-
-    @keyframes fadeIn {
-      0% { opacity: 0; }
-      100% { opacity: 1; }
-    }
-
-    @keyframes fadeUp {
-      0% { opacity: 0; transform: translateY(22px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeUpSmall {
-      0% { opacity: 0; transform: translateY(14px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes dayAppear {
-      0% { opacity: 0; transform: translateY(8px) scale(0.92); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes heartPop {
-      0% { opacity: 0; transform: scale(0.2); }
-      70% { opacity: 1; transform: scale(1.12); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    @keyframes heartPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.15); }
-    }
-
-    @keyframes locPhotoReveal {
-      0% { opacity: 0; transform: scale(0.96) translateY(20px); clip-path: inset(0 0 100% 0); }
-      100% { opacity: 1; transform: scale(1) translateY(0); clip-path: inset(0 0 0 0); }
-    }
-
-    @keyframes circlePop {
-      0% { opacity: 0; transform: scale(0.6); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    @keyframes bottomArchReveal {
-      0% { opacity: 0; transform: scale(0.97) translateY(24px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+    .js .anim.in-view {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     @media (max-width: 360px) {
@@ -1471,35 +1256,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .js .anim,
-      .js .anim-names,
-      .js .anim-heading-block,
-      .js .anim-text,
-      .js .anim-cal-month,
-      .js .anim-weekday,
-      .js .anim-day,
-      .js .anim-heart,
-      .js .anim-loc-title,
-      .js .anim-loc-photo,
-      .js .anim-loc-info,
-      .js .anim-loc-btn,
-      .js .anim-timing-header,
-      .js .anim-timing-line,
-      .js .anim-timing-item,
-      .js .anim-dc-title,
-      .js .anim-dc-text,
-      .js .anim-dc-circle,
-      .js .anim-dc-note,
-      .js .anim-dc-refs,
-      .js .anim-dc-dots,
-      .js .anim-wish-title,
-      .js .anim-wish-block,
-      .js .anim-bottom-arch,
-      .js .anim-rsvp-item,
-      .js .anim-contacts-item {
+      .js .anim {
         opacity: 1 !important;
         transform: none !important;
-        clip-path: none !important;
+        transition: none !important;
+      }
+      .day.highlight .heart-bg {
         animation: none !important;
       }
     }
@@ -1509,7 +1271,7 @@
 
   <!-- ПЕРВЫЙ ЭКРАН -->
   <section class="hero">
-    <div class="photo-arch-wrap">
+    <div class="photo-arch-wrap anim" style="--i:0">
       <img
         class="arch-photo"
         src="Изображение 4.jpeg"
@@ -1518,9 +1280,9 @@
     </div>
 
     <div class="hero-caption">
-      <h1 class="names-line anim anim-names">Алексей <span class="amp">&amp;</span> Ирина</h1>
+      <h1 class="names-line anim" style="--i:1">Алексей <span class="amp">&amp;</span> Ирина</h1>
 
-      <div class="music-player" role="region" aria-label="Музыкальный плеер">
+      <div class="music-player anim" style="--i:2" role="region" aria-label="Музыкальный плеер">
         <div class="progress-wrap">
           <input
             type="range"
@@ -1575,11 +1337,11 @@
   <!-- ОСНОВНОЙ КОНТЕНТ -->
   <main class="invite-content">
 
-    <div class="heading-block anim anim-heading-block">
+    <div class="heading-block anim" style="--i:0">
       <h2 class="invite-heading">Дорогие родные!</h2>
     </div>
 
-    <p class="invite-text anim anim-text">
+    <p class="invite-text anim" style="--i:1">
       В этот особенный и волнительный для нас день мы хотим быть окружены
       самыми дорогими людьми и от всего сердца приглашаем вас разделить с нами
       радость создания нашей семьи, теплоту объятий и счастье этого торжества.
@@ -1587,63 +1349,63 @@
 
     <section class="calendar" aria-label="Календарь на сентябрь 2027">
 
-      <div class="calendar-month-top anim anim-cal-month">Сентябрь</div>
+      <div class="calendar-month-top anim" style="--i:0">Сентябрь</div>
 
       <div class="calendar-weekdays" aria-hidden="true">
-        <div class="calendar-weekday anim anim-weekday" style="--i:0">ПН</div>
-        <div class="calendar-weekday anim anim-weekday" style="--i:1">ВТ</div>
-        <div class="calendar-weekday anim anim-weekday" style="--i:2">СР</div>
-        <div class="calendar-weekday anim anim-weekday" style="--i:3">ЧТ</div>
-        <div class="calendar-weekday anim anim-weekday" style="--i:4">ПТ</div>
-        <div class="calendar-weekday anim anim-weekday" style="--i:5">СБ</div>
-        <div class="calendar-weekday anim anim-weekday" style="--i:6">ВС</div>
+        <div class="calendar-weekday anim" style="--i:0">ПН</div>
+        <div class="calendar-weekday anim" style="--i:1">ВТ</div>
+        <div class="calendar-weekday anim" style="--i:2">СР</div>
+        <div class="calendar-weekday anim" style="--i:3">ЧТ</div>
+        <div class="calendar-weekday anim" style="--i:4">ПТ</div>
+        <div class="calendar-weekday anim" style="--i:5">СБ</div>
+        <div class="calendar-weekday anim" style="--i:6">ВС</div>
       </div>
 
       <div class="calendar-grid">
         <div class="day empty" aria-hidden="true"></div>
         <div class="day empty" aria-hidden="true"></div>
 
-        <div class="day anim anim-day" style="--i:1">1</div>
-        <div class="day anim anim-day" style="--i:2">2</div>
-        <div class="day anim anim-day" style="--i:3">3</div>
-        <div class="day anim anim-day" style="--i:4">4</div>
-        <div class="day anim anim-day" style="--i:5">5</div>
+        <div class="day anim" style="--i:1">1</div>
+        <div class="day anim" style="--i:2">2</div>
+        <div class="day anim" style="--i:3">3</div>
+        <div class="day anim" style="--i:4">4</div>
+        <div class="day anim" style="--i:5">5</div>
 
-        <div class="day anim anim-day" style="--i:6">6</div>
-        <div class="day anim anim-day" style="--i:7">7</div>
-        <div class="day anim anim-day" style="--i:8">8</div>
-        <div class="day anim anim-day" style="--i:9">9</div>
-        <div class="day anim anim-day" style="--i:10">10</div>
+        <div class="day anim" style="--i:6">6</div>
+        <div class="day anim" style="--i:7">7</div>
+        <div class="day anim" style="--i:8">8</div>
+        <div class="day anim" style="--i:9">9</div>
+        <div class="day anim" style="--i:10">10</div>
 
-        <div class="day highlight anim anim-day" style="--i:11">
-          <svg class="heart-bg anim anim-heart" style="--i:11" viewBox="0 0 32 30" aria-hidden="true">
+        <div class="day highlight anim" style="--i:11">
+          <svg class="heart-bg" viewBox="0 0 32 30" aria-hidden="true">
             <path d="M16 29 C16 29 2 19.5 2 10.5 C2 5.8 5.8 2 10.5 2 C13.2 2 15.1 3.4 16 5.3 C16.9 3.4 18.8 2 21.5 2 C26.2 2 30 5.8 30 10.5 C30 19.5 16 29 16 29 Z"/>
           </svg>
           <span class="day-num">11</span>
         </div>
 
-        <div class="day anim anim-day" style="--i:12">12</div>
+        <div class="day anim" style="--i:12">12</div>
 
-        <div class="day anim anim-day" style="--i:13">13</div>
-        <div class="day anim anim-day" style="--i:14">14</div>
-        <div class="day anim anim-day" style="--i:15">15</div>
-        <div class="day anim anim-day" style="--i:16">16</div>
-        <div class="day anim anim-day" style="--i:17">17</div>
-        <div class="day anim anim-day" style="--i:18">18</div>
-        <div class="day anim anim-day" style="--i:19">19</div>
+        <div class="day anim" style="--i:13">13</div>
+        <div class="day anim" style="--i:14">14</div>
+        <div class="day anim" style="--i:15">15</div>
+        <div class="day anim" style="--i:16">16</div>
+        <div class="day anim" style="--i:17">17</div>
+        <div class="day anim" style="--i:18">18</div>
+        <div class="day anim" style="--i:19">19</div>
 
-        <div class="day anim anim-day" style="--i:20">20</div>
-        <div class="day anim anim-day" style="--i:21">21</div>
-        <div class="day anim anim-day" style="--i:22">22</div>
-        <div class="day anim anim-day" style="--i:23">23</div>
-        <div class="day anim anim-day" style="--i:24">24</div>
-        <div class="day anim anim-day" style="--i:25">25</div>
-        <div class="day anim anim-day" style="--i:26">26</div>
+        <div class="day anim" style="--i:20">20</div>
+        <div class="day anim" style="--i:21">21</div>
+        <div class="day anim" style="--i:22">22</div>
+        <div class="day anim" style="--i:23">23</div>
+        <div class="day anim" style="--i:24">24</div>
+        <div class="day anim" style="--i:25">25</div>
+        <div class="day anim" style="--i:26">26</div>
 
-        <div class="day anim anim-day" style="--i:27">27</div>
-        <div class="day anim anim-day" style="--i:28">28</div>
-        <div class="day anim anim-day" style="--i:29">29</div>
-        <div class="day anim anim-day" style="--i:30">30</div>
+        <div class="day anim" style="--i:27">27</div>
+        <div class="day anim" style="--i:28">28</div>
+        <div class="day anim" style="--i:29">29</div>
+        <div class="day anim" style="--i:30">30</div>
       </div>
 
     </section>
@@ -1654,9 +1416,9 @@
   <section class="location-section" aria-label="Локация">
     <div class="location-inner">
 
-      <h2 class="location-title anim anim-loc-title">Локация</h2>
+      <h2 class="location-title anim" style="--i:0">Локация</h2>
 
-      <div class="location-photo-wrap anim anim-loc-photo">
+      <div class="location-photo-wrap anim" style="--i:1">
         <img
           class="location-photo"
           src="Изображение 11.jpeg"
@@ -1664,7 +1426,7 @@
         >
       </div>
 
-      <div class="anim anim-loc-info">
+      <div class="anim" style="--i:2">
         <div class="location-name">Ресторан Novo</div>
         <div class="location-address">
           Адрес: г. Санкт-Петербург,<br>
@@ -1673,7 +1435,8 @@
       </div>
 
       <a
-        class="location-btn anim anim-loc-btn"
+        class="location-btn anim"
+        style="--i:3"
         href="https://yandex.ru/maps/?text=Санкт-Петербург,%20ул.%20Кленовая,%2017"
         target="_blank"
         rel="noopener noreferrer"
@@ -1686,12 +1449,12 @@
   <section class="timing-section" aria-label="Программа дня">
     <div class="timing-inner">
 
-      <div class="timing-header anim anim-timing-header">
+      <div class="timing-header anim" style="--i:0">
         <h2 class="timing-title">Программа дня</h2>
       </div>
 
       <div class="timing-timeline">
-        <svg class="timing-line anim anim-timing-line" viewBox="0 0 400 1020" preserveAspectRatio="none" aria-hidden="true">
+        <svg class="timing-line anim" style="--i:1" viewBox="0 0 400 1020" preserveAspectRatio="none" aria-hidden="true">
           <path d="M 292 28
                    C 340 72, 350 124, 304 170
                    C 250 224, 314 286, 310 352
@@ -1701,7 +1464,7 @@
                    C 132 854, 130 918, 182 1005" />
         </svg>
 
-        <div class="timing-item timing-item--right anim anim-timing-item" style="--i:0">
+        <div class="timing-item timing-item--right anim" style="--i:2">
           <div class="timing-time">14:00</div>
           <div class="timing-event">Встреча гостей</div>
           <div class="timing-desc">
@@ -1709,7 +1472,7 @@
           </div>
         </div>
 
-        <div class="timing-item timing-item--left anim anim-timing-item" style="--i:1">
+        <div class="timing-item timing-item--left anim" style="--i:3">
           <div class="timing-time">15:00</div>
           <div class="timing-event">Церемония бракосочетания</div>
           <div class="timing-desc">
@@ -1717,7 +1480,7 @@
           </div>
         </div>
 
-        <div class="timing-item timing-item--right anim anim-timing-item" style="--i:2">
+        <div class="timing-item timing-item--right anim" style="--i:4">
           <div class="timing-time">16:30</div>
           <div class="timing-event">Праздничный ужин</div>
           <div class="timing-desc">
@@ -1725,7 +1488,7 @@
           </div>
         </div>
 
-        <div class="timing-item timing-item--left anim anim-timing-item" style="--i:3">
+        <div class="timing-item timing-item--left anim" style="--i:5">
           <div class="timing-time">18:30</div>
           <div class="timing-event">Первый танец и торт</div>
           <div class="timing-desc">
@@ -1733,7 +1496,7 @@
           </div>
         </div>
 
-        <div class="timing-item timing-item--right anim anim-timing-item" style="--i:4">
+        <div class="timing-item timing-item--right anim" style="--i:6">
           <div class="timing-time">21:00</div>
           <div class="timing-event">Финальный аккорд</div>
           <div class="timing-desc">
@@ -1749,25 +1512,25 @@
   <section class="dresscode-section" aria-label="Дресс-код">
     <div class="dresscode-inner">
 
-      <h2 class="dresscode-title anim anim-dc-title">Дресс-код</h2>
+      <h2 class="dresscode-title anim" style="--i:0">Дресс-код</h2>
 
-      <p class="dresscode-text anim anim-dc-text">
+      <p class="dresscode-text anim" style="--i:1">
         Мы будем очень рады, если вы поддержите цветовую гамму праздника:
       </p>
 
       <div class="palette" aria-label="Цветовая гамма праздника">
-        <span class="palette-circle swatch-brown anim anim-dc-circle" style="--i:0" title="Коричневый"></span>
-        <span class="palette-circle swatch-beige anim anim-dc-circle" style="--i:1" title="Бежевый"></span>
-        <span class="palette-circle swatch-green anim anim-dc-circle" style="--i:2" title="Зелёный"></span>
-        <span class="palette-circle swatch-blue  anim anim-dc-circle" style="--i:3" title="Синий"></span>
-        <span class="palette-circle swatch-rose  anim anim-dc-circle" style="--i:4" title="Пыльно-розовый"></span>
+        <span class="palette-circle swatch-brown anim" style="--i:2" title="Коричневый"></span>
+        <span class="palette-circle swatch-beige anim" style="--i:3" title="Бежевый"></span>
+        <span class="palette-circle swatch-green anim" style="--i:4" title="Зелёный"></span>
+        <span class="palette-circle swatch-blue  anim" style="--i:5" title="Синий"></span>
+        <span class="palette-circle swatch-rose  anim" style="--i:6" title="Пыльно-розовый"></span>
       </div>
 
-      <p class="dresscode-refs-note anim anim-dc-note">
+      <p class="dresscode-refs-note anim" style="--i:7">
         Для удобства подобрали референсы
       </p>
 
-      <div class="refs-carousel anim anim-dc-refs">
+      <div class="refs-carousel anim" style="--i:8">
         <button type="button" class="ref-arrow" id="refPrev" aria-label="Предыдущее фото">
           <svg viewBox="0 0 48 16" aria-hidden="true">
             <path d="M46 8H3M9 2L3 8l6 6"/>
@@ -1793,24 +1556,24 @@
         </button>
       </div>
 
-      <p class="refs-swipe-hint anim anim-dc-dots">
+      <p class="refs-swipe-hint anim" style="--i:9">
         листайте вправо или влево
       </p>
 
-      <div class="refs-dots anim anim-dc-dots" id="refsDots" aria-label="Индикаторы референсов"></div>
+      <div class="refs-dots anim" style="--i:10" id="refsDots" aria-label="Индикаторы референсов"></div>
 
     </div>
   </section>
 
-  <!-- БЛОК: ПОЖЕЛАНИЯ (ЛЕСЕНКА) -->
+  <!-- БЛОК: ПОЖЕЛАНИЯ -->
   <section class="wishes-section" aria-label="Пожелания">
     <div class="wishes-inner">
 
-      <h2 class="wishes-title anim anim-wish-title">Пожелания</h2>
+      <h2 class="wishes-title anim" style="--i:0">Пожелания</h2>
 
       <div class="wishes-list">
 
-        <div class="wish-item wish-item--left anim anim-wish-block" style="--i:0">
+        <div class="wish-item wish-item--left anim" style="--i:1">
           <h3 class="wish-subtitle">Присутствие детей</h3>
           <p class="wish-text">
             Мы очень любим детей, но формат праздника рассчитан на взрослых гостей.
@@ -1818,7 +1581,7 @@
           </p>
         </div>
 
-        <div class="wish-item wish-item--right anim anim-wish-block" style="--i:1">
+        <div class="wish-item wish-item--right anim" style="--i:2">
           <h3 class="wish-subtitle">Цветы и подарки</h3>
           <p class="wish-text">
             Лучший подарок для нас — ваше присутствие и тёплые слова. Если захотите
@@ -1833,7 +1596,7 @@
 
   <!-- ФОТО ПОСЛЕ ПОЖЕЛАНИЙ -->
   <section class="bottom-photo-section" aria-label="Фото пары">
-    <div class="bottom-photo-arch-wrap anim anim-bottom-arch">
+    <div class="bottom-photo-arch-wrap anim" style="--i:0">
       <img
         class="bottom-photo"
         src="Изображение 17.jpeg"
@@ -1842,16 +1605,18 @@
     </div>
   </section>
 
-  <!-- НОВЫЙ БЛОК: АНКЕТА ГОСТЯ -->
+  <!-- БЛОК: АНКЕТА ГОСТЯ -->
   <section class="rsvp-section" aria-label="Анкета гостя">
     <form class="rsvp-inner" id="rsvpForm" novalidate>
 
-      <p class="rsvp-deadline anim anim-rsvp-item" style="--i:0">
+      <h2 class="rsvp-title anim" style="--i:0">Анкета гостя</h2>
+
+      <p class="rsvp-deadline anim" style="--i:1">
         Пожалуйста, подтвердите свое присутствие<br>
         до <u>01.09.2027</u>
       </p>
 
-      <div class="rsvp-field anim anim-rsvp-item" style="--i:1">
+      <div class="rsvp-field anim" style="--i:2">
         <label class="rsvp-label" for="guestName">Имя Фамилия</label>
         <input
           class="rsvp-input"
@@ -1863,7 +1628,7 @@
         >
       </div>
 
-      <div class="rsvp-group anim anim-rsvp-item" style="--i:2">
+      <div class="rsvp-group anim" style="--i:3">
         <div class="rsvp-group-title">Присутствие</div>
 
         <div class="rsvp-options">
@@ -1884,7 +1649,7 @@
         </div>
       </div>
 
-      <div class="rsvp-group anim anim-rsvp-item" style="--i:3">
+      <div class="rsvp-group anim" style="--i:4">
         <div class="rsvp-group-title">
           Предпочтения по напиткам (можно выбрать несколько вариантов)
         </div>
@@ -1932,7 +1697,7 @@
         </div>
       </div>
 
-      <button class="rsvp-submit anim anim-rsvp-item" style="--i:4" type="submit">
+      <button class="rsvp-submit anim" style="--i:5" type="submit">
         Отправить
       </button>
 
@@ -1940,31 +1705,31 @@
     </form>
   </section>
 
-  <!-- НОВЫЙ БЛОК: КОНТАКТЫ И ОБРАТНЫЙ ОТСЧЁТ -->
+  <!-- БЛОК: КОНТАКТЫ И ОБРАТНЫЙ ОТСЧЁТ -->
   <section class="contacts-section" aria-label="Контакты">
     <div class="contacts-inner">
 
-      <h2 class="contacts-title anim anim-contacts-item" style="--i:0">Контакты</h2>
+      <h2 class="contacts-title anim" style="--i:0">Контакты</h2>
 
-      <p class="contacts-text anim anim-contacts-item" style="--i:1">
+      <p class="contacts-text anim" style="--i:1">
         Пожалуйста, не забудьте добавить номер телефона нашего свадебного организатора.
       </p>
 
       <a
-        class="contacts-phone anim anim-contacts-item"
+        class="contacts-phone anim"
         style="--i:2"
         href="tel:+79222511344"
       >+79222-511-344</a>
 
-      <div class="contacts-name anim anim-contacts-item" style="--i:2">
+      <div class="contacts-name anim" style="--i:3">
         Мария
       </div>
 
-      <div class="countdown-title anim anim-contacts-item" style="--i:3">
+      <div class="countdown-title anim" style="--i:4">
         До встречи через...
       </div>
 
-      <div class="countdown-grid anim anim-contacts-item" style="--i:4" id="countdown">
+      <div class="countdown-grid anim" style="--i:5" id="countdown">
         <div class="countdown-item">
           <div class="countdown-value" id="cdDays">00</div>
           <div class="countdown-label">дней</div>
@@ -1993,25 +1758,26 @@
   <audio id="bgAudio" src="Lana Del Ray - Young And Beautiful.mp3" preload="metadata" loop></audio>
 
   <script>
-    /* ================= Появление блоков при скролле ================= */
+    /* ================= Появление элементов только при прокрутке и видимости ================= */
     document.documentElement.classList.add('js');
-    const items = document.querySelectorAll('.anim');
+    const animItems = document.querySelectorAll('.anim');
 
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
+      const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('in-view');
-            observer.unobserve(entry.target);
+            obs.unobserve(entry.target);
           }
         });
       }, {
         threshold: 0.12,
         rootMargin: '0px 0px -30px 0px'
       });
-      items.forEach((el) => observer.observe(el));
+
+      animItems.forEach((el) => observer.observe(el));
     } else {
-      items.forEach((el) => el.classList.add('in-view'));
+      animItems.forEach((el) => el.classList.add('in-view'));
     }
 
     /* ================= Анкета гостя ================= */

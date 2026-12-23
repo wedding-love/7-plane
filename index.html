@@ -14,7 +14,7 @@
       --white: #ffffff;
       --black: #141414;
       --muted: #7a7a7a;
-      --white-muted: rgba(255, 255, 255, 0.72);
+      --line-soft: #9a9a9a;
     }
 
     * {
@@ -462,76 +462,147 @@
       transform: translateY(-1px);
     }
 
-    /* ================= БЛОК ТАЙМИНГ ДНЯ (С ТОНКОЙ ЧЁРНОЙ ОБВОДКОЙ НА БЕЛОМ ФОНЕ) ================= */
+    /* ================= НОВЫЙ БЛОК: ТАЙМИНГ ДНЯ (РЕДАКЦИОННЫЙ СТИЛЬ С ЛИНИЕЙ) ================= */
     .timing-section {
       width: 100%;
       background: var(--white);
       padding:
         clamp(36px, 7vw, 80px)
         clamp(16px, 4.5vw, 40px)
-        clamp(20px, 4vw, 40px);
+        clamp(26px, 5vw, 50px);
       display: flex;
       justify-content: center;
     }
 
     .timing-inner {
-      width: min(94vw, 480px);
+      width: min(92vw, 460px);
+      position: relative;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      background: var(--white);
-      border: 1px solid var(--black);
-      padding: clamp(26px, 5.5vw, 46px) clamp(18px, 4.5vw, 36px);
+      align-items: stretch;
+      background: transparent;
+      border: 0;
       box-shadow: none;
+    }
+
+    /* Шапка TIMING + полупрозрачная рукописная подпись */
+    .timing-header {
+      position: relative;
+      align-self: center;
+      margin-bottom: clamp(18px, 4vw, 34px);
+      padding: 0 10px;
     }
 
     .timing-title {
       font-family: 'Cormorant', Georgia, serif;
       font-weight: 300;
       text-transform: uppercase;
-      font-size: clamp(1.65rem, 5.6vw, 3.4rem);
-      letter-spacing: 0.12em;
-      line-height: 1.2;
+      font-size: clamp(1.85rem, 6.4vw, 3.4rem);
+      letter-spacing: 0.08em;
+      line-height: 1;
       color: var(--black);
-      margin-bottom: clamp(20px, 4vw, 34px);
-    }
-
-    .timing-list {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(16px, 3vw, 24px);
-    }
-
-    .timing-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       text-align: center;
     }
 
+    .timing-script {
+      position: absolute;
+      right: clamp(-36px, -8vw, -18px);
+      bottom: clamp(-10px, -2vw, -4px);
+      font-family: 'Marck Script', cursive;
+      font-size: clamp(0.95rem, 3vw, 1.45rem);
+      color: #cfcfcf;
+      transform: rotate(-8deg);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Контейнер таймлайна с плавной линией */
+    .timing-timeline {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(26px, 6vw, 52px);
+      padding: clamp(6px, 1.5vw, 12px) 0;
+    }
+
+    /* Тонкая изогнутая линия-путь на фоне */
+    .timing-line {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .timing-line path {
+      fill: none;
+      stroke: var(--line-soft);
+      stroke-width: 0.85;
+      stroke-linecap: round;
+      opacity: 0.55;
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* События тайминга — чередуются справа/слева */
+    .timing-item {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 72%;
+      text-align: left;
+    }
+
+    .timing-item--right {
+      align-self: flex-end;
+      align-items: flex-end;
+      text-align: right;
+      padding-right: clamp(4px, 1.5vw, 12px);
+    }
+
+    .timing-item--left {
+      align-self: flex-start;
+      align-items: flex-start;
+      text-align: left;
+      padding-left: clamp(4px, 1.5vw, 12px);
+    }
+
     .timing-time {
-      font-family: 'Montserrat', system-ui, sans-serif;
-      font-weight: 400;
-      font-size: clamp(0.98rem, 2.9vw, 1.25rem);
-      letter-spacing: 0.04em;
+      font-family: 'Cormorant', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 6.8vw, 3.5rem);
+      letter-spacing: 0.02em;
+      line-height: 0.95;
       color: var(--black);
-      line-height: 1.25;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
+    }
+
+    .timing-event {
+      font-family: 'Cormorant', Georgia, serif;
+      font-weight: 300;
+      text-transform: uppercase;
+      font-size: clamp(1.05rem, 3.8vw, 1.75rem);
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      color: var(--black);
+      margin-bottom: 6px;
     }
 
     .timing-desc {
       font-family: 'Montserrat', system-ui, sans-serif;
       font-weight: 300;
-      font-size: clamp(0.82rem, 2.4vw, 1.02rem);
-      letter-spacing: 0.015em;
-      color: var(--muted);
-      line-height: 1.4;
+      font-size: clamp(0.74rem, 2.1vw, 0.92rem);
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+      color: #3f3f3f;
+      max-width: 20em;
     }
 
-    /* ================= НОВЫЙ БЛОК: ДРЕСС-КОД ================= */
+    /* ================= БЛОК ДРЕСС-КОД ================= */
     .dresscode-section {
       width: 100%;
       background: var(--white);
@@ -544,7 +615,7 @@
     }
 
     .dresscode-inner {
-      width: min(94vw, 520px);
+      width: min(94vw, 540px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -572,7 +643,7 @@
       margin-bottom: clamp(20px, 4vw, 32px);
     }
 
-    /* 5 цветных кругов с наложением */
+    /* 5 цветных кругов */
     .palette {
       display: flex;
       align-items: center;
@@ -581,11 +652,11 @@
     }
 
     .palette-circle {
-      width: clamp(64px, 20vw, 108px);
-      height: clamp(64px, 20vw, 108px);
+      width: clamp(60px, 18vw, 100px);
+      height: clamp(60px, 18vw, 100px);
       border-radius: 50%;
       flex-shrink: 0;
-      margin-left: clamp(-28px, -7vw, -18px);
+      margin-left: clamp(-26px, -6.5vw, -16px);
       transition: transform 0.3s ease;
     }
 
@@ -609,32 +680,86 @@
       font-size: clamp(0.82rem, 2.2vw, 1rem);
       line-height: 1.5;
       color: var(--muted);
-      margin-bottom: clamp(16px, 3vw, 26px);
+      margin-bottom: clamp(18px, 3.2vw, 28px);
     }
 
-    /* Карусель референсов: 3 фото в ряд */
-    .refs-viewport {
+    /* Карусель с центральным выпуклым фото и тонкими стрелками */
+    .refs-carousel {
       width: 100%;
-      overflow: hidden;
-      margin-bottom: clamp(14px, 2.6vw, 22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 2vw, 16px);
+      margin-bottom: clamp(16px, 2.8vw, 24px);
     }
 
-    .refs-track {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(8px, 2vw, 14px);
-      width: 100%;
+    /* Тонкие стрелки */
+    .ref-arrow {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      color: var(--black);
+      padding: 8px 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      line-height: 0;
+      opacity: 0.85;
     }
 
-    .ref-card {
-      width: 100%;
-      aspect-ratio: 3 / 4.4;
+    .ref-arrow:hover {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .ref-arrow svg {
+      width: clamp(28px, 7vw, 44px);
+      height: auto;
+      display: block;
+    }
+
+    .ref-arrow path {
+      fill: none;
+      stroke: var(--black);
+      stroke-width: 1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Сцена карусели */
+    .refs-stage {
+      position: relative;
+      flex: 1 1 auto;
+      max-width: 390px;
+      height: clamp(230px, 62vw, 350px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ref-slide {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 58%;
+      height: 100%;
       overflow: hidden;
       background: var(--black);
-      border-radius: 4px;
+      border-radius: 3px;
+      transform: translate(-50%, -50%) scale(0.84);
+      opacity: 0.42;
+      z-index: 1;
+      transition:
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
     }
 
-    .ref-card img {
+    .ref-slide img {
       display: block;
       width: 100%;
       height: 100%;
@@ -644,7 +769,31 @@
       -webkit-user-drag: none;
     }
 
-    /* Точки под каруселью */
+    /* Центральное фото — крупнее, чётче и с мягким объёмом */
+    .ref-slide.is-center {
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      z-index: 3;
+      box-shadow: 0 16px 34px rgba(20, 20, 20, 0.18);
+    }
+
+    /* Боковые фото */
+    .ref-slide.is-left {
+      left: 22%;
+      transform: translate(-50%, -50%) scale(0.82);
+      opacity: 0.45;
+      z-index: 1;
+    }
+
+    .ref-slide.is-right {
+      left: 78%;
+      transform: translate(-50%, -50%) scale(0.82);
+      opacity: 0.45;
+      z-index: 1;
+    }
+
+    /* Точки-индикаторы */
     .refs-dots {
       display: flex;
       align-items: center;
@@ -759,29 +908,30 @@
       animation: fadeUpSmall 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
     }
 
-    .js .anim-timing-inner {
-      transform: translateY(20px);
-    }
-    .js .anim-timing-inner.in-view {
-      animation: fadeUpSmall 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .js .anim-timing-title {
+    /* Тайминг: заголовок и последовательные события */
+    .js .anim-timing-header {
       transform: translateY(16px);
     }
-    .js .anim-timing-title.in-view {
-      animation: fadeUpSmall 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    .js .anim-timing-header.in-view {
+      animation: fadeUpSmall 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .js .anim-timing-line {
+      opacity: 0;
+    }
+    .js .anim-timing-line.in-view {
+      animation: fadeIn 1.6s ease 0.15s forwards;
     }
 
     .js .anim-timing-item {
-      transform: translateY(16px);
+      transform: translateY(18px);
     }
     .js .anim-timing-item.in-view {
-      animation: fadeUpSmall 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.18s + 0.3s);
+      animation: fadeUpSmall 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 0.22s + 0.25s);
     }
 
-    /* Анимации дресс-кода */
+    /* Дресс-код */
     .js .anim-dc-title {
       transform: translateY(16px);
     }
@@ -851,13 +1001,18 @@
       }
     }
 
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
     @keyframes fadeUp {
       0% { opacity: 0; transform: translateY(22px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes fadeUpSmall {
-      0% { opacity: 0; transform: translateY(12px); }
+      0% { opacity: 0; transform: translateY(14px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
@@ -901,6 +1056,9 @@
         letter-spacing: 0.04em;
         padding-left: 0.04em;
       }
+      .timing-item {
+        max-width: 78%;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -916,8 +1074,8 @@
       .js .anim-loc-photo,
       .js .anim-loc-info,
       .js .anim-loc-btn,
-      .js .anim-timing-inner,
-      .js .anim-timing-title,
+      .js .anim-timing-header,
+      .js .anim-timing-line,
       .js .anim-timing-item,
       .js .anim-dc-title,
       .js .anim-dc-text,
@@ -1113,43 +1271,77 @@
     </div>
   </section>
 
-  <!-- БЛОК ТАЙМИНГ ДНЯ (С ТОНКОЙ ЧЁРНОЙ ОБВОДКОЙ НА БЕЛОМ ФОНЕ) -->
+  <!-- БЛОК ТАЙМИНГ ДНЯ (ПО НОВОМУ РЕФЕРЕНСУ) -->
   <section class="timing-section" aria-label="Тайминг дня">
-    <div class="timing-inner anim anim-timing-inner">
+    <div class="timing-inner">
 
-      <h2 class="timing-title anim anim-timing-title">Тайминг дня</h2>
+      <div class="timing-header anim anim-timing-header">
+        <h2 class="timing-title">TIMING</h2>
+        <span class="timing-script" aria-hidden="true">тайминг</span>
+      </div>
 
-      <div class="timing-list">
-        <div class="timing-item anim anim-timing-item" style="--i:0">
+      <div class="timing-timeline">
+        <!-- Тонкая изгибающаяся линия-путь -->
+        <svg class="timing-line anim anim-timing-line" viewBox="0 0 400 980" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 280 30
+                   C 325 68, 342 112, 300 158
+                   C 252 210, 316 260, 308 322
+                   C 300 386, 190 360, 122 420
+                   C 56 476, 144 522, 218 570
+                   C 296 620, 284 690, 210 745
+                   C 134 802, 128 860, 178 955" />
+        </svg>
+
+        <!-- 15:30 справа -->
+        <div class="timing-item timing-item--right anim anim-timing-item" style="--i:0">
           <div class="timing-time">15:30</div>
-          <div class="timing-desc">Сбор гостей и приветственный фуршет</div>
+          <div class="timing-event">Сбор гостей</div>
+          <div class="timing-desc">
+            Время пролетит незаметно за игристым и общением с другими гостями
+          </div>
         </div>
 
-        <div class="timing-item anim anim-timing-item" style="--i:1">
+        <!-- 16:00 слева -->
+        <div class="timing-item timing-item--left anim anim-timing-item" style="--i:1">
           <div class="timing-time">16:00</div>
-          <div class="timing-desc">Церемония бракосочетания</div>
+          <div class="timing-event">Выездная церемония</div>
+          <div class="timing-desc">
+            Время приготовить носовые платочки для трогательного момента
+          </div>
         </div>
 
-        <div class="timing-item anim anim-timing-item" style="--i:2">
+        <!-- 17:30 справа -->
+        <div class="timing-item timing-item--right anim anim-timing-item" style="--i:2">
           <div class="timing-time">17:30</div>
-          <div class="timing-desc">Фотосессия и живая музыка</div>
+          <div class="timing-event">Фотосессия и живая музыка</div>
+          <div class="timing-desc">
+            Самое время для искренних улыбок, объятий и красивых кадров
+          </div>
         </div>
 
-        <div class="timing-item anim anim-timing-item" style="--i:3">
+        <!-- 18:30 слева -->
+        <div class="timing-item timing-item--left anim anim-timing-item" style="--i:3">
           <div class="timing-time">18:30</div>
-          <div class="timing-desc">Праздничный банкет</div>
+          <div class="timing-event">Праздничный банкет</div>
+          <div class="timing-desc">
+            Ужин, тёплые тосты и слова, которые захочется сохранить
+          </div>
         </div>
 
-        <div class="timing-item anim anim-timing-item" style="--i:4">
+        <!-- 22:30 справа -->
+        <div class="timing-item timing-item--right anim anim-timing-item" style="--i:4">
           <div class="timing-time">22:30</div>
-          <div class="timing-desc">Завершение вечера и фейерверк</div>
+          <div class="timing-event">Завершение вечера</div>
+          <div class="timing-desc">
+            Финальный танец и праздничный фейерверк в честь нашей семьи
+          </div>
         </div>
       </div>
 
     </div>
   </section>
 
-  <!-- НОВЫЙ БЛОК: ДРЕСС-КОД -->
+  <!-- БЛОК ДРЕСС-КОД -->
   <section class="dresscode-section" aria-label="Дресс-код">
     <div class="dresscode-inner">
 
@@ -1159,7 +1351,7 @@
         Мы будем очень рады, если вы поддержите цветовую гамму праздника:
       </p>
 
-      <!-- 5 цветов: коричневый, бежевый, зелёный, синий, пыльно-розовый -->
+      <!-- 5 цветов -->
       <div class="palette" aria-label="Цветовая гамма праздника">
         <span class="palette-circle swatch-brown anim anim-dc-circle" style="--i:0" title="Коричневый"></span>
         <span class="palette-circle swatch-beige anim anim-dc-circle" style="--i:1" title="Бежевый"></span>
@@ -1172,11 +1364,34 @@
         Для удобства подобрали референсы
       </p>
 
-      <!-- Карусель референсов (3 фото в ряд, 4 точки, перемешиваются) -->
-      <div class="refs-viewport anim anim-dc-refs">
-        <div class="refs-track" id="refsTrack"></div>
+      <!-- Карусель с центральным выпуклым фото и тонкими стрелками -->
+      <div class="refs-carousel anim anim-dc-refs">
+        <button type="button" class="ref-arrow" id="refPrev" aria-label="Предыдущее фото">
+          <svg viewBox="0 0 48 16" aria-hidden="true">
+            <path d="M46 8H3M9 2L3 8l6 6"/>
+          </svg>
+        </button>
+
+        <div class="refs-stage" id="refsStage">
+          <div class="ref-slide is-left" id="slideLeft">
+            <img id="imgLeft" src="" alt="Референс образа">
+          </div>
+          <div class="ref-slide is-center" id="slideCenter">
+            <img id="imgCenter" src="" alt="Референс образа">
+          </div>
+          <div class="ref-slide is-right" id="slideRight">
+            <img id="imgRight" src="" alt="Референс образа">
+          </div>
+        </div>
+
+        <button type="button" class="ref-arrow" id="refNext" aria-label="Следующее фото">
+          <svg viewBox="0 0 48 16" aria-hidden="true">
+            <path d="M2 8h43M39 2l6 6-6 6"/>
+          </svg>
+        </button>
       </div>
 
+      <!-- Точки -->
       <div class="refs-dots anim anim-dc-dots" id="refsDots" aria-label="Индикаторы референсов"></div>
 
     </div>
@@ -1207,10 +1422,7 @@
       items.forEach((el) => el.classList.add('in-view'));
     }
 
-    /* ================= Перемешиваемые референсы дресс-кода ================= */
-    const refsTrack = document.getElementById('refsTrack');
-    const refsDots = document.getElementById('refsDots');
-
+    /* ================= Перемешиваемая карусель референсов ================= */
     const refImages = [
       { src: 'Изображение 91.jpeg', alt: 'Референс образа 1' },
       { src: 'Изображение 14.jpeg', alt: 'Референс образа 2' },
@@ -1218,7 +1430,6 @@
       { src: 'Изображение 16.jpeg', alt: 'Референс образа 4' }
     ];
 
-    // Перемешивание массива (Fisher–Yates)
     function shuffleArray(arr) {
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1229,64 +1440,69 @@
     }
 
     let mixedRefs = shuffleArray(refImages);
-    let currentRefIndex = 0;
-    let refsTimer = null;
+    let activeRef = 0;
 
-    // Создаём 4 точки
-    function buildDots() {
+    const imgLeft = document.getElementById('imgLeft');
+    const imgCenter = document.getElementById('imgCenter');
+    const imgRight = document.getElementById('imgRight');
+    const refsDots = document.getElementById('refsDots');
+    const refPrev = document.getElementById('refPrev');
+    const refNext = document.getElementById('refNext');
+
+    function buildRefDots() {
+      if (!refsDots) return;
       refsDots.innerHTML = '';
       mixedRefs.forEach((_, idx) => {
         const dot = document.createElement('button');
         dot.type = 'button';
-        dot.className = 'ref-dot' + (idx === currentRefIndex ? ' active' : '');
-        dot.setAttribute('aria-label', 'Показать референс ' + (idx + 1));
+        dot.className = 'ref-dot' + (idx === activeRef ? ' active' : '');
+        dot.setAttribute('aria-label', 'Показать фото ' + (idx + 1));
         dot.addEventListener('click', () => {
-          currentRefIndex = idx;
-          renderRefs();
-          restartRefsAuto();
+          activeRef = idx;
+          renderCarousel();
         });
         refsDots.appendChild(dot);
       });
     }
 
-    // Отрисовываем 3 фото подряд по кругу из перемешанного массива
-    function renderRefs() {
-      refsTrack.innerHTML = '';
-      for (let offset = 0; offset < 3; offset++) {
-        const item = mixedRefs[(currentRefIndex + offset) % mixedRefs.length];
-        const card = document.createElement('div');
-        card.className = 'ref-card';
-        const img = document.createElement('img');
-        img.src = item.src;
-        img.alt = item.alt;
-        card.appendChild(img);
-        refsTrack.appendChild(card);
-      }
+    function renderCarousel() {
+      const n = mixedRefs.length;
+      const leftItem = mixedRefs[(activeRef - 1 + n) % n];
+      const centerItem = mixedRefs[activeRef % n];
+      const rightItem = mixedRefs[(activeRef + 1) % n];
 
-      const dots = refsDots.querySelectorAll('.ref-dot');
-      dots.forEach((d, i) => {
-        d.classList.toggle('active', i === currentRefIndex);
-      });
+      imgLeft.src = leftItem.src;
+      imgLeft.alt = leftItem.alt;
+
+      imgCenter.src = centerItem.src;
+      imgCenter.alt = centerItem.alt;
+
+      imgRight.src = rightItem.src;
+      imgRight.alt = rightItem.alt;
+
+      if (refsDots) {
+        const dots = refsDots.querySelectorAll('.ref-dot');
+        dots.forEach((d, i) => d.classList.toggle('active', i === activeRef));
+      }
     }
 
-    function nextRef() {
-      currentRefIndex = (currentRefIndex + 1) % mixedRefs.length;
-      // Периодически заново перемешиваем, чтобы порядок менялся
-      if (currentRefIndex === 0) {
+    refPrev.addEventListener('click', () => {
+      activeRef = (activeRef - 1 + mixedRefs.length) % mixedRefs.length;
+      renderCarousel();
+    });
+
+    refNext.addEventListener('click', () => {
+      activeRef = (activeRef + 1) % mixedRefs.length;
+      if (activeRef === 0) {
         mixedRefs = shuffleArray(refImages);
+        buildRefDots();
       }
-      renderRefs();
-    }
+      renderCarousel();
+    });
 
-    function restartRefsAuto() {
-      if (refsTimer) clearInterval(refsTimer);
-      refsTimer = setInterval(nextRef, 3200);
-    }
-
-    if (refsTrack && refsDots) {
-      buildDots();
-      renderRefs();
-      restartRefsAuto();
+    if (imgLeft && imgCenter && imgRight && refsDots) {
+      buildRefDots();
+      renderCarousel();
     }
 
     /* ================= Музыкальный плеер ================= */

@@ -15,7 +15,6 @@
       --black: #141414;
       --muted: #7a7a7a;
       --line-soft: #a9a9a9;
-      --hairline: rgba(20, 20, 20, 0.22);
     }
 
     * {
@@ -962,7 +961,10 @@
       margin-bottom: clamp(22px, 4vw, 36px);
     }
 
+    /* Выровнено по центру, как просили */
     .rsvp-deadline {
+      width: 100%;
+      text-align: center;
       font-family: 'Montserrat', system-ui, sans-serif;
       font-weight: 300;
       font-size: clamp(0.84rem, 2.3vw, 1.02rem);
@@ -1225,20 +1227,72 @@
       padding-top: 1px;
     }
 
-    /* ================= ЕДИНАЯ АНИМАЦИЯ ДЛЯ ВСЕХ ТЕКСТОВ И ФОТО ================= */
-    .js .anim {
+    /* ================= ПЛАВНЫЕ МЕДЛЕННЫЕ АНИМАЦИИ В СТИЛЕ ДРЕСС-КОДА ================= */
+    .js .anim,
+    .js .anim-pop,
+    .js .anim-photo {
       opacity: 0;
-      transform: translateY(26px);
-      transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-      transition-delay: calc(var(--i, 0) * 0.035s);
       will-change: opacity, transform;
     }
 
+    /* Тексты и блоки */
+    .js .anim {
+      transform: translateY(18px);
+    }
     .js .anim.in-view {
-      opacity: 1;
-      transform: translateY(0);
+      animation: fadeUpSmall 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 0.08s + 0.08s);
+    }
+
+    /* Круги, сердца, точки — мягкий pop */
+    .js .anim-pop {
+      transform: scale(0.6);
+    }
+    .js .anim-pop.in-view {
+      animation: circlePop 1.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 0.1s + 0.2s);
+    }
+
+    /* Фото — медленное плавное раскрытие */
+    .js .anim-photo {
+      transform: scale(0.97) translateY(18px);
+    }
+    .js .anim-photo.in-view {
+      animation: photoReveal 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 0.1s + 0.1s);
+    }
+
+    @keyframes fadeUpSmall {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes circlePop {
+      0% {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes photoReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.97) translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
     @media (max-width: 360px) {
@@ -1256,10 +1310,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .js .anim {
+      .js .anim,
+      .js .anim-pop,
+      .js .anim-photo {
         opacity: 1 !important;
         transform: none !important;
-        transition: none !important;
+        animation: none !important;
       }
       .day.highlight .heart-bg {
         animation: none !important;
@@ -1271,7 +1327,7 @@
 
   <!-- ПЕРВЫЙ ЭКРАН -->
   <section class="hero">
-    <div class="photo-arch-wrap anim" style="--i:0">
+    <div class="photo-arch-wrap anim-photo" style="--i:0">
       <img
         class="arch-photo"
         src="Изображение 4.jpeg"
@@ -1377,7 +1433,7 @@
         <div class="day anim" style="--i:9">9</div>
         <div class="day anim" style="--i:10">10</div>
 
-        <div class="day highlight anim" style="--i:11">
+        <div class="day highlight anim-pop" style="--i:11">
           <svg class="heart-bg" viewBox="0 0 32 30" aria-hidden="true">
             <path d="M16 29 C16 29 2 19.5 2 10.5 C2 5.8 5.8 2 10.5 2 C13.2 2 15.1 3.4 16 5.3 C16.9 3.4 18.8 2 21.5 2 C26.2 2 30 5.8 30 10.5 C30 19.5 16 29 16 29 Z"/>
           </svg>
@@ -1418,7 +1474,7 @@
 
       <h2 class="location-title anim" style="--i:0">Локация</h2>
 
-      <div class="location-photo-wrap anim" style="--i:1">
+      <div class="location-photo-wrap anim-photo" style="--i:1">
         <img
           class="location-photo"
           src="Изображение 11.jpeg"
@@ -1519,18 +1575,18 @@
       </p>
 
       <div class="palette" aria-label="Цветовая гамма праздника">
-        <span class="palette-circle swatch-brown anim" style="--i:2" title="Коричневый"></span>
-        <span class="palette-circle swatch-beige anim" style="--i:3" title="Бежевый"></span>
-        <span class="palette-circle swatch-green anim" style="--i:4" title="Зелёный"></span>
-        <span class="palette-circle swatch-blue  anim" style="--i:5" title="Синий"></span>
-        <span class="palette-circle swatch-rose  anim" style="--i:6" title="Пыльно-розовый"></span>
+        <span class="palette-circle swatch-brown anim-pop" style="--i:0" title="Коричневый"></span>
+        <span class="palette-circle swatch-beige anim-pop" style="--i:1" title="Бежевый"></span>
+        <span class="palette-circle swatch-green anim-pop" style="--i:2" title="Зелёный"></span>
+        <span class="palette-circle swatch-blue  anim-pop" style="--i:3" title="Синий"></span>
+        <span class="palette-circle swatch-rose  anim-pop" style="--i:4" title="Пыльно-розовый"></span>
       </div>
 
-      <p class="dresscode-refs-note anim" style="--i:7">
+      <p class="dresscode-refs-note anim" style="--i:3">
         Для удобства подобрали референсы
       </p>
 
-      <div class="refs-carousel anim" style="--i:8">
+      <div class="refs-carousel anim-photo" style="--i:4">
         <button type="button" class="ref-arrow" id="refPrev" aria-label="Предыдущее фото">
           <svg viewBox="0 0 48 16" aria-hidden="true">
             <path d="M46 8H3M9 2L3 8l6 6"/>
@@ -1556,11 +1612,11 @@
         </button>
       </div>
 
-      <p class="refs-swipe-hint anim" style="--i:9">
+      <p class="refs-swipe-hint anim" style="--i:5">
         листайте вправо или влево
       </p>
 
-      <div class="refs-dots anim" style="--i:10" id="refsDots" aria-label="Индикаторы референсов"></div>
+      <div class="refs-dots anim" style="--i:6" id="refsDots" aria-label="Индикаторы референсов"></div>
 
     </div>
   </section>
@@ -1596,7 +1652,7 @@
 
   <!-- ФОТО ПОСЛЕ ПОЖЕЛАНИЙ -->
   <section class="bottom-photo-section" aria-label="Фото пары">
-    <div class="bottom-photo-arch-wrap anim" style="--i:0">
+    <div class="bottom-photo-arch-wrap anim-photo" style="--i:0">
       <img
         class="bottom-photo"
         src="Изображение 17.jpeg"
@@ -1760,7 +1816,7 @@
   <script>
     /* ================= Появление элементов только при прокрутке и видимости ================= */
     document.documentElement.classList.add('js');
-    const animItems = document.querySelectorAll('.anim');
+    const animItems = document.querySelectorAll('.anim, .anim-pop, .anim-photo');
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries, obs) => {
@@ -1772,7 +1828,7 @@
         });
       }, {
         threshold: 0.12,
-        rootMargin: '0px 0px -30px 0px'
+        rootMargin: '0px 0px -40px 0px'
       });
 
       animItems.forEach((el) => observer.observe(el));

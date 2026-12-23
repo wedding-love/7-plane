@@ -14,7 +14,7 @@
     html, body {
       width: 100%;
       min-height: 100vh;
-      background-color: #ffffff; /* белый фон вокруг выреза */
+      background-color: #d6d3cb; /* внешний фон как на референсе */
       font-family: system-ui, -apple-system, sans-serif;
     }
 
@@ -22,47 +22,60 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding:
-        max(16px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(16px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
     }
 
-    /* Контейнер: адаптивная ширина и ограничение по высоте экрана */
-    .arch-wrap {
-      width: min(88vw, 380px, 54vh);
-      width: min(88vw, 380px, 54dvh);
+    /* Белая подложка-карточка: фото прижато к её верху и бокам */
+    .card {
+      width: min(92vw, 390px, 58vh);
+      width: min(92vw, 390px, 58dvh);
       max-width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
       background-color: #ffffff;
+      /* Белый выступ снизу под дугой фото */
+      padding-bottom: calc(min(92vw, 390px, 58vh) * 0.085);
+      border-radius: 16px 16px 16px 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.10);
     }
 
-    /* Статичное фото с маской-аркой */
-    .arch-photo {
+    /* Контейнер фото: без отступов сверху и по бокам */
+    .photo-wrap {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      /* Нижняя дуга: по бокам снизу уходит в белый фон */
+      border-radius: 0 0 50% 50% / 0 0 36% 36%;
+      line-height: 0; /* убирает микро-зазор под inline-картинкой */
+    }
+
+    .photo-wrap img {
       display: block;
       width: 100%;
       height: auto;
-      /* Верх: лёгкое скругление; низ: глубокая дуга как на фото */
-      border-radius: 14px 14px 50% 50% / 14px 14px 36% 36%;
-      /* Ч/Б как на референсе; если нужно цветное — удалите эту строку */
-      filter: grayscale(100%) contrast(1.06);
+      margin: 0;
+      padding: 0;
       object-fit: cover;
+      /* Ч/Б как на референсе; уберите строку, если нужно цветное */
+      filter: grayscale(100%) contrast(1.06);
       user-select: none;
       -webkit-user-drag: none;
+    }
+
+    /* Альбомная ориентация / низкие экраны */
+    @media (max-height: 430px) and (orientation: landscape) {
+      .card {
+        width: min(60vw, 70vh, 330px);
+        width: min(60vw, 70dvh, 330px);
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="arch-wrap">
-    <img
-      class="arch-photo"
-      src="Изображение 2.jpeg"
-      alt="Пара"
-    >
+  <div class="card">
+    <div class="photo-wrap">
+      <img src="Изображение 2.jpeg" alt="Пара">
+    </div>
   </div>
 
 </body>

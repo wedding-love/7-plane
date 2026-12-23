@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Алексей &amp; Ирина</title>
 
-  <!-- Каллиграфический шрифт с кириллицей + изящный fallback -->
+  <!-- Тонкий высококонтрастный шрифт с засечками (кириллица) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Marck+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -22,12 +22,13 @@
       min-height: 100%;
       background: #ffffff;
       overflow-x: hidden;
-      color: #1a1a1a;
+      color: #1e1e1e;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
     }
 
-    /* Фото: вся ширина экрана, статично, без отступов сверху и по бокам */
+    /* Фото: статично, вся ширина экрана, без отступов сверху и по бокам */
     .arch-photo {
       display: block;
       width: 100%;
@@ -42,65 +43,61 @@
       -webkit-user-drag: none;
     }
 
-    /* Блок с именами под фото */
+    /* Блок с именами */
     .names-section {
       width: 100%;
       padding:
-        clamp(18px, 4.5vw, 52px)
-        clamp(14px, 4vw, 48px)
-        max(44px, env(safe-area-inset-bottom));
+        clamp(22px, 5vw, 58px)
+        clamp(16px, 4vw, 40px)
+        max(48px, env(safe-area-inset-bottom));
       display: flex;
       justify-content: center;
       align-items: center;
       overflow: hidden;
     }
 
-    /* Контейнер анимации: постепенное раскрытие слева направо */
-    .names-reveal {
-      width: min(94vw, 760px);
+    /* Контейнер анимации: раскрытие слева направо */
+    .names-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: clamp(2px, 0.8vw, 8px);
+      width: 100%;
+      max-width: 900px;
+
       opacity: 0;
       transform: translateX(-28px);
       clip-path: inset(0 100% 0 0);
-      animation: revealLeftToRight 2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+      animation: revealLeftToRight 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
     }
 
-    .names-svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      overflow: visible;
+    /* Основная типографика в стиле референса */
+    .name-line,
+    .amp-line {
+      font-family: 'Cormorant', 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      text-transform: uppercase;
+      color: #1d1d1d;
+      line-height: 1.08;
+      white-space: nowrap;
     }
 
-    /* Основной каллиграфический текст */
-    .script-name {
-      font-family: 'Marck Script', 'Cormorant Garamond', cursive;
-      font-weight: 400;
-      fill: #1b1b1b;
+    .name-line {
+      font-size: clamp(2.2rem, 8.8vw, 5.4rem);
+      letter-spacing: 0.14em;
+      /* Компенсация правого отступа от letter-spacing для точного центрирования */
+      padding-left: 0.14em;
     }
 
-    /* Амперсанд: чуть меньше и серебристо-серый, как на референсе */
-    .script-amp {
-      font-family: 'Marck Script', 'Cormorant Garamond', cursive;
-      font-weight: 400;
-      fill: #9a9a9a;
+    .amp-line {
+      font-size: clamp(1.5rem, 5.6vw, 3.6rem);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: #4a4a4a;
+      line-height: 1;
     }
 
-    /* Каллиграфические росчерки и завитки */
-    .flourish {
-      fill: none;
-      stroke: #1b1b1b;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .flourish-light {
-      fill: none;
-      stroke: #b0b0b0;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* Плавное появление слева направо */
     @keyframes revealLeftToRight {
       0% {
         opacity: 0;
@@ -115,7 +112,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .names-reveal {
+      .names-wrap {
         animation: none;
         opacity: 1;
         transform: none;
@@ -126,84 +123,20 @@
 </head>
 <body>
 
-  <!-- Фото на всю ширину экрана, статично -->
+  <!-- Статичное фото на всю ширину экрана -->
   <img
     class="arch-photo"
     src="Изображение 2.jpeg"
     alt="Алексей и Ирина"
   >
 
+  <!-- Имена в три строки по центру, как на референсе -->
   <section class="names-section">
-    <div class="names-reveal">
-      <svg class="names-svg" viewBox="0 0 820 440" role="img" aria-label="Алексей и Ирина">
-
-        <!-- Крупный каллиграфический завиток у первой буквы «А» (верхний левый росчерк) -->
-        <path class="flourish" stroke-width="2.2"
-          d="M 218 122
-             C 170 78, 118 42, 92 66
-             C 68 88, 96 126, 134 106
-             C 158 94, 160 64, 146 50" />
-        <path class="flourish" stroke-width="1.5" opacity="0.85"
-          d="M 206 132
-             C 154 96, 106 74, 84 94
-             C 66 110, 92 132, 122 116" />
-
-        <!-- Верхняя строка: Алексей -->
-        <text
-          class="script-name"
-          x="215"
-          y="168"
-          font-size="158"
-          transform="rotate(-4 215 168)"
-        >Алексей</text>
-
-        <!-- Длинная тонкая связка под верхней строкой -->
-        <path class="flourish" stroke-width="1.4" opacity="0.75"
-          d="M 170 192
-             C 280 212, 470 198, 680 176
-             C 720 172, 748 164, 760 154" />
-
-        <!-- Нижняя строка: & Ирина -->
-        <!-- Крупный росчерк амперсанда, уходящий вниз-влево как на референсе -->
-        <path class="flourish-light" stroke-width="2.4"
-          d="M 128 244
-             C 86 266, 54 304, 68 338
-             C 82 370, 134 374, 162 342
-             C 180 322, 172 286, 146 276
-             C 122 266, 96 286, 104 314
-             C 112 340, 148 352, 196 326" />
-
-        <text
-          class="script-amp"
-          x="88"
-          y="292"
-          font-size="96"
-          transform="rotate(-6 88 292)"
-        >&amp;</text>
-
-        <!-- Большой завиток у буквы «И» -->
-        <path class="flourish" stroke-width="2.1"
-          d="M 276 274
-             C 326 238, 388 228, 418 256
-             C 440 278, 418 312, 386 300
-             C 362 290, 364 262, 388 252" />
-
-        <text
-          class="script-name"
-          x="248"
-          y="350"
-          font-size="158"
-          transform="rotate(-3 248 350)"
-        >Ирина</text>
-
-        <!-- Тонкий завершающий росчерк справа -->
-        <path class="flourish" stroke-width="1.5" opacity="0.8"
-          d="M 655 314
-             C 712 296, 752 274, 774 244
-             C 788 224, 774 210, 754 220" />
-
-      </svg>
-    </div>
+    <h1 class="names-wrap">
+      <span class="name-line">Алексей</span>
+      <span class="amp-line">&amp;</span>
+      <span class="name-line">Ирина</span>
+    </h1>
   </section>
 
 </body>

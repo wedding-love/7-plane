@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -807,20 +806,20 @@
       transform: scale(1.15);
     }
 
-    /* ================= НОВЫЙ БЛОК: ПОЖЕЛАНИЯ ================= */
+    /* ================= БЛОК: ПОЖЕЛАНИЯ ================= */
     .wishes-section {
       width: 100%;
       background: var(--white);
       padding:
         clamp(36px, 7vw, 80px)
         clamp(16px, 4.5vw, 40px)
-        max(clamp(56px, 9vw, 100px), env(safe-area-inset-bottom));
+        clamp(20px, 4vw, 40px);
       display: flex;
       justify-content: center;
     }
 
     .wishes-inner {
-      width: min(94vw, 540px);
+      width: min(94vw, 560px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -840,30 +839,33 @@
 
     .wishes-list {
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: clamp(22px, 4vw, 34px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 3vw, 24px);
+      align-items: stretch;
     }
 
     .wish-item {
+      aspect-ratio: 1 / 1;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-    }
-
-    .wish-item + .wish-item {
-      padding-top: clamp(20px, 3.6vw, 30px);
-      border-top: 1px solid var(--hairline);
+      background: var(--white);
+      border: 0;
+      box-shadow: none;
+      padding: clamp(10px, 2.6vw, 22px) clamp(8px, 2vw, 16px);
+      overflow: hidden;
     }
 
     .wish-subtitle {
       font-family: 'Cormorant', Georgia, serif;
       font-weight: 300;
       text-transform: uppercase;
-      font-size: clamp(1.15rem, 3.8vw, 1.85rem);
-      letter-spacing: 0.08em;
-      line-height: 1.25;
+      font-size: clamp(0.98rem, 3.2vw, 1.55rem);
+      letter-spacing: 0.06em;
+      line-height: 1.2;
       color: var(--black);
       margin-bottom: clamp(8px, 1.6vw, 14px);
     }
@@ -871,11 +873,55 @@
     .wish-text {
       font-family: 'Montserrat', system-ui, sans-serif;
       font-weight: 300;
-      font-size: clamp(0.84rem, 2.25vw, 1.02rem);
-      line-height: 1.65;
+      font-size: clamp(0.68rem, 1.95vw, 0.88rem);
+      line-height: 1.52;
       letter-spacing: 0.01em;
       color: #3d3d3d;
-      max-width: 31em;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 420px) {
+      .wish-item {
+        aspect-ratio: 1 / 1.08;
+        padding: 10px 7px;
+      }
+    }
+
+    /* ================= НОВОЕ ФОТО ПОСЛЕ ПОЖЕЛАНИЙ (ОВАЛ СВЕРХУ, ОСТРЫЕ УГЛЫ СНИЗУ) ================= */
+    .bottom-photo-section {
+      width: 100%;
+      background: var(--white);
+      padding: clamp(28px, 5vw, 56px) 0 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-photo-arch-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 100vw;
+      aspect-ratio: 4 / 5;
+      max-height: 105vh;
+      overflow: hidden;
+      border-radius: 50% 50% 0 0 / 26% 26% 0 0; /* овал сверху, острые углы снизу */
+      background: var(--black);
+      line-height: 0;
+    }
+
+    .bottom-photo {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      transform: scale(1.06);
+      transform-origin: center 45%;
+      filter: grayscale(100%) contrast(1.06);
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     /* ================= АНИМАЦИИ ================= */
@@ -1033,7 +1079,6 @@
       animation: fadeUpSmall 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
     }
 
-    /* Пожелания */
     .js .anim-wish-title {
       transform: translateY(16px);
     }
@@ -1041,20 +1086,19 @@
       animation: fadeUpSmall 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .js .anim-wish-subtitle {
-      transform: translateY(16px);
+    .js .anim-wish-block {
+      transform: translateY(18px);
     }
-    .js .anim-wish-subtitle.in-view {
-      animation: fadeUpSmall 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.2s + 0.15s);
+    .js .anim-wish-block.in-view {
+      animation: fadeUpSmall 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 0.2s + 0.2s);
     }
 
-    .js .anim-wish-text {
-      transform: translateY(16px);
+    .js .anim-bottom-arch {
+      transform: scale(0.97) translateY(24px);
     }
-    .js .anim-wish-text.in-view {
-      animation: fadeUpSmall 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.2s + 0.28s);
+    .js .anim-bottom-arch.in-view {
+      animation: bottomArchReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes revealLeftToRight {
@@ -1132,6 +1176,17 @@
       100% { opacity: 1; transform: scale(1); }
     }
 
+    @keyframes bottomArchReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.97) translateY(24px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
     @media (max-width: 360px) {
       .names-line {
         font-size: clamp(1.25rem, 6.6vw, 1.55rem);
@@ -1166,8 +1221,8 @@
       .js .anim-dc-refs,
       .js .anim-dc-dots,
       .js .anim-wish-title,
-      .js .anim-wish-subtitle,
-      .js .anim-wish-text {
+      .js .anim-wish-block,
+      .js .anim-bottom-arch {
         opacity: 1 !important;
         transform: none !important;
         clip-path: none !important;
@@ -1473,7 +1528,7 @@
     </div>
   </section>
 
-  <!-- НОВЫЙ БЛОК: ПОЖЕЛАНИЯ -->
+  <!-- БЛОК: ПОЖЕЛАНИЯ -->
   <section class="wishes-section" aria-label="Пожелания">
     <div class="wishes-inner">
 
@@ -1481,27 +1536,37 @@
 
       <div class="wishes-list">
 
-        <!-- Про детей -->
-        <div class="wish-item">
-          <h3 class="wish-subtitle anim anim-wish-subtitle" style="--i:0">Присутствие детей</h3>
-          <p class="wish-text anim anim-wish-text" style="--i:0">
-            Мы очень любим детей, но формат нашего праздника рассчитан на взрослых гостей.
-            Будем благодарны, если вы заранее позаботитесь о том, с кем останутся малыши.
+        <!-- Слева: присутствие детей -->
+        <div class="wish-item anim anim-wish-block" style="--i:0">
+          <h3 class="wish-subtitle">Присутствие детей</h3>
+          <p class="wish-text">
+            Мы очень любим детей, но формат праздника рассчитан на взрослых гостей.
+            Будем благодарны, если вы заранее позаботитесь, с кем останутся малыши.
           </p>
         </div>
 
-        <!-- Про цветы и подарки -->
-        <div class="wish-item">
-          <h3 class="wish-subtitle anim anim-wish-subtitle" style="--i:1">Цветы и подарки</h3>
-          <p class="wish-text anim anim-wish-text" style="--i:1">
-            Лучший подарок для нас — ваше присутствие и тёплые слова. Если захотите порадовать нас
-            цветами, будем признательны за светлые и пастельные оттенки без резкого аромата.
-            Вместо срезанного букета также можно принести хорошее вино для нашего семейного вечера.
+        <!-- Справа: цветы и подарки -->
+        <div class="wish-item anim anim-wish-block" style="--i:1">
+          <h3 class="wish-subtitle">Цветы и подарки</h3>
+          <p class="wish-text">
+            Лучший подарок для нас — ваше присутствие и тёплые слова. Если захотите
+            порадовать цветами, выбирайте светлые пастельные оттенки без резкого аромата.
           </p>
         </div>
 
       </div>
 
+    </div>
+  </section>
+
+  <!-- НОВОЕ ФОТО ПОСЛЕ ПОЖЕЛАНИЙ: ОВАЛ СВЕРХУ, ОСТРЫЕ УГЛЫ СНИЗУ -->
+  <section class="bottom-photo-section" aria-label="Фото пары">
+    <div class="bottom-photo-arch-wrap anim anim-bottom-arch">
+      <img
+        class="bottom-photo"
+        src="Изображение 17.jpeg"
+        alt="Алексей и Ирина"
+      >
     </div>
   </section>
 
@@ -1678,4 +1743,3 @@
 
 </body>
 </html>
-

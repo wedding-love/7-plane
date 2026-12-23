@@ -15,7 +15,6 @@
       --black: #141414;
       --muted: #7a7a7a;
       --white-muted: rgba(255, 255, 255, 0.72);
-      --shadow-soft: rgba(20, 20, 20, 0.14);
     }
 
     * {
@@ -208,7 +207,6 @@
       fill: currentColor;
     }
 
-    /* Центральная кнопка Play/Pause — строго тот же чёрный цвет */
     .ctrl-play {
       width: 46px;
       height: 46px;
@@ -464,7 +462,7 @@
       transform: translateY(-1px);
     }
 
-    /* ================= БЛОК ТАЙМИНГ ДНЯ ================= */
+    /* ================= БЛОК ТАЙМИНГ ДНЯ (ЧИСТЫЙ БЕЛЫЙ ФОН) ================= */
     .timing-section {
       width: 100%;
       background: var(--white);
@@ -476,84 +474,51 @@
       justify-content: center;
     }
 
-    .timing-card {
-      position: relative;
-      width: min(90vw, 460px);
-      background: var(--black);
-      color: var(--white);
-      padding:
-        clamp(48px, 10vw, 78px)
-        clamp(26px, 7vw, 52px)
-        clamp(48px, 10vw, 78px);
+    .timing-inner {
+      width: min(94vw, 480px);
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      box-shadow: 0 20px 46px var(--shadow-soft);
-      overflow: hidden;
-    }
-
-    .timing-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: clamp(84px, 26vw, 128px);
-      height: clamp(42px, 13vw, 64px);
-      background: var(--white);
-      border-radius: 0 0 999px 999px;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-
-    .timing-card::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: clamp(84px, 26vw, 128px);
-      height: clamp(42px, 13vw, 64px);
-      background: var(--white);
-      border-radius: 999px 999px 0 0;
-      transform: translate(-50%, 50%);
-      pointer-events: none;
+      align-items: center;
+      text-align: center;
+      background: transparent;
+      box-shadow: none;
+      border: 0;
     }
 
     .timing-title {
-      width: 100%;
-      text-align: center;
       font-family: 'Cormorant', Georgia, serif;
-      font-weight: 400;
+      font-weight: 300;
       text-transform: uppercase;
-      font-size: clamp(1.7rem, 6.2vw, 3.3rem);
-      letter-spacing: 0.08em;
-      line-height: 1.1;
-      color: var(--white);
-      margin-bottom: clamp(22px, 5vw, 40px);
+      font-size: clamp(1.65rem, 5.6vw, 3.4rem);
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+      color: var(--black);
+      margin-bottom: clamp(22px, 4vw, 36px);
     }
 
     .timing-list {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: clamp(16px, 3.4vw, 26px);
-      padding-left: clamp(4px, 2vw, 14px);
+      align-items: center;
+      gap: clamp(16px, 3vw, 24px);
     }
 
     .timing-item {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
+      align-items: center;
+      text-align: center;
     }
 
     .timing-time {
       font-family: 'Montserrat', system-ui, sans-serif;
       font-weight: 400;
       font-size: clamp(0.98rem, 2.9vw, 1.25rem);
-      letter-spacing: 0.03em;
-      color: var(--white);
+      letter-spacing: 0.04em;
+      color: var(--black);
       line-height: 1.25;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .timing-desc {
@@ -561,8 +526,8 @@
       font-weight: 300;
       font-size: clamp(0.82rem, 2.4vw, 1.02rem);
       letter-spacing: 0.015em;
-      color: var(--white-muted);
-      line-height: 1.35;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
     /* ================= АНИМАЦИИ ================= */
@@ -655,26 +620,20 @@
       animation: fadeUpSmall 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
     }
 
-    .js .anim-timing-card {
-      transform: scale(0.95) translateY(26px);
-    }
-    .js .anim-timing-card.in-view {
-      animation: fadeScale 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
+    /* Последовательная анимация тайминга */
     .js .anim-timing-title {
       transform: translateY(16px);
     }
     .js .anim-timing-title.in-view {
-      animation: fadeUpSmall 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+      animation: fadeUpSmall 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .js .anim-timing-item {
-      transform: translateX(-18px);
+      transform: translateY(16px);
     }
     .js .anim-timing-item.in-view {
-      animation: timingItemIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.12s + 0.35s);
+      animation: fadeUpSmall 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 0.18s + 0.25s);
     }
 
     @keyframes revealLeftToRight {
@@ -713,11 +672,6 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes fadeScale {
-      0% { opacity: 0; transform: scale(0.95) translateY(16px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
     @keyframes dayAppear {
       0% { opacity: 0; transform: translateY(8px) scale(0.92); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -747,17 +701,6 @@
       }
     }
 
-    @keyframes timingItemIn {
-      0% {
-        opacity: 0;
-        transform: translateX(-18px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
     @media (max-width: 360px) {
       .names-line {
         font-size: clamp(1.25rem, 6.6vw, 1.55rem);
@@ -779,7 +722,6 @@
       .js .anim-loc-photo,
       .js .anim-loc-info,
       .js .anim-loc-btn,
-      .js .anim-timing-card,
       .js .anim-timing-title,
       .js .anim-timing-item {
         opacity: 1 !important;
@@ -970,9 +912,9 @@
     </div>
   </section>
 
-  <!-- БЛОК ТАЙМИНГ ДНЯ -->
+  <!-- БЛОК ТАЙМИНГ ДНЯ НА ЧИСТОМ БЕЛОМ ФОНЕ -->
   <section class="timing-section" aria-label="Тайминг дня">
-    <div class="timing-card anim anim-timing-card">
+    <div class="timing-inner">
 
       <h2 class="timing-title anim anim-timing-title">Тайминг дня</h2>
 

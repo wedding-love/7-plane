@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Алексей &amp; Ирина — 11 сентября 2027</title>
+  <title>Алексей &amp; Ирина — 11.09.2027</title>
 
-  <!-- Cormorant: основной тонкий шрифт с засечками
-       Marck Script: каллиграфический тематический шрифт для «Сентябрь»
+  <!-- Cormorant: тонкий контрастный шрифт с засечками (обычный + курсив)
+       Marck Script: каллиграфический водяной знак «сентябрь»
        Montserrat: светлый гротеск для текста и чисел -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400&family=Marck+Script&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Marck+Script&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -96,8 +96,7 @@
       text-transform: uppercase;
       white-space: nowrap;
       line-height: 1.05;
-      /* Чуть меньше, чем было */
-      font-size: clamp(1.75rem, 8vw, 5.4rem);
+      font-size: clamp(1.65rem, 7.4vw, 5rem);
       letter-spacing: 0.07em;
       padding-left: 0.07em;
       color: #1b1b1b;
@@ -127,7 +126,7 @@
     /* ================= ЗАГОЛОВОК ================= */
     .heading-block {
       width: 100%;
-      margin-top: clamp(16px, 3.5vw, 36px);
+      margin-top: clamp(14px, 3vw, 32px);
       display: flex;
       justify-content: center;
     }
@@ -136,7 +135,7 @@
       font-family: 'Cormorant', Georgia, serif;
       font-weight: 300;
       text-transform: uppercase;
-      font-size: clamp(1.45rem, 5vw, 3.1rem);
+      font-size: clamp(1.65rem, 5.6vw, 3.4rem);
       letter-spacing: 0.12em;
       line-height: 1.2;
       color: #1f1f1f;
@@ -154,76 +153,77 @@
       margin-top: clamp(2px, 1vw, 8px);
     }
 
-    /* ================= КАЛЕНДАРЬ ================= */
+    /* ================= КАЛЕНДАРЬ ПО РЕФЕРЕНСУ ================= */
     .calendar {
       width: min(94vw, 520px);
-      margin-top: clamp(20px, 4vw, 38px);
+      margin-top: clamp(24px, 4.5vw, 44px);
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .calendar-hero {
-      position: relative;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: clamp(10px, 2.2vw, 20px);
-      line-height: 1;
-    }
-
-    .calendar-year {
+    /* Верхняя дата: 11.09.2027 курсивом */
+    .calendar-date {
       font-family: 'Cormorant', Georgia, serif;
-      font-weight: 300;
-      font-size: clamp(4.6rem, 16vw, 9.2rem);
-      letter-spacing: 0.04em;
-      color: #dcdcdc;
-      user-select: none;
-      line-height: 0.95;
-    }
-
-    /* «Сентябрь»: другой тематический каллиграфический шрифт,
-       размер такой же, как у «Дорогие родные!» */
-    .calendar-month {
-      position: absolute;
-      left: 50%;
-      top: 52%;
-      transform: translate(-50%, -50%);
-      font-family: 'Marck Script', 'Cormorant', cursive;
+      font-style: italic;
       font-weight: 400;
-      font-style: normal;
-      font-size: clamp(1.45rem, 5vw, 3.1rem);
-      letter-spacing: 0.02em;
-      color: #1c1c1c;
-      white-space: nowrap;
-      pointer-events: none;
+      font-size: clamp(1.65rem, 5.6vw, 3.4rem); /* размер как у заголовка */
+      letter-spacing: 0.06em;
+      color: #4a4a4a;
       line-height: 1.1;
+      margin-bottom: clamp(12px, 2.4vw, 22px);
     }
 
+    /* Дни недели: пн вт ср чт пт сб вс */
     .calendar-weekdays {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      margin-bottom: clamp(4px, 1.2vw, 10px);
+      margin-bottom: clamp(6px, 1.4vw, 12px);
     }
 
     .calendar-weekday {
       font-family: 'Cormorant', Georgia, serif;
-      font-weight: 300;
+      font-weight: 500;
       font-size: clamp(0.82rem, 2.2vw, 1.15rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #4a4a4a;
+      letter-spacing: 0.06em;
+      text-transform: lowercase;
+      color: #3a3a3a;
       text-align: center;
     }
 
+    /* Обёртка сетки + водяной знак «сентябрь» */
+    .calendar-grid-wrap {
+      position: relative;
+      width: 100%;
+    }
+
     .calendar-grid {
+      position: relative;
+      z-index: 1;
       width: 100%;
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      row-gap: clamp(6px, 1.6vw, 14px);
+      row-gap: clamp(8px, 1.8vw, 16px);
       column-gap: 2px;
+    }
+
+    /* Полупрозрачный каллиграфический месяц поверх середины календаря */
+    .calendar-watermark {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%) rotate(-2deg);
+      z-index: 2;
+      font-family: 'Marck Script', 'Cormorant', cursive;
+      font-weight: 400;
+      font-size: clamp(1.65rem, 5.6vw, 3.4rem); /* размер как у заголовка */
+      letter-spacing: 0.02em;
+      color: rgba(160, 160, 160, 0.36);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
     }
 
     .day {
@@ -231,11 +231,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: clamp(28px, 6.4vw, 44px);
+      min-height: clamp(24px, 5.4vw, 38px);
       font-family: 'Montserrat', system-ui, sans-serif;
       font-weight: 300;
-      font-size: clamp(0.85rem, 2.3vw, 1.2rem);
-      color: #242424;
+      font-size: clamp(0.82rem, 2.2vw, 1.15rem);
+      color: #2a2a2a;
     }
 
     .day.empty {
@@ -245,15 +245,15 @@
 
     /* Выделенная дата 11 — чёрное пульсирующее сердце */
     .day.highlight {
-      z-index: 1;
+      z-index: 3;
     }
 
     .day.highlight .heart-bg {
       position: absolute;
       inset: 0;
       margin: auto;
-      width: clamp(32px, 7.6vw, 48px);
-      height: clamp(30px, 7.1vw, 45px);
+      width: clamp(30px, 7.2vw, 46px);
+      height: clamp(28px, 6.7vw, 43px);
       fill: #111111;
       z-index: 0;
       pointer-events: none;
@@ -295,38 +295,46 @@
       animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
     }
 
-    .js .anim-cal-hero {
-      transform: scale(0.95) translateY(16px);
+    .js .anim-cal-date {
+      transform: translateY(14px);
     }
-    .js .anim-cal-hero.in-view {
-      animation: fadeScale 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .js .anim-cal-date.in-view {
+      animation: fadeUpSmall 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .js .anim-watermark {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(-2deg) scale(0.94);
+    }
+    .js .anim-watermark.in-view {
+      animation: watermarkAppear 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
     }
 
     .js .anim-weekday {
-      transform: translateY(12px);
+      transform: translateY(10px);
     }
     .js .anim-weekday.in-view {
-      animation: fadeUpSmall 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.06s);
+      animation: fadeUpSmall 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 0.05s);
     }
 
     .js .anim-day {
-      transform: translateY(10px) scale(0.92);
+      transform: translateY(8px) scale(0.92);
     }
     .js .anim-day.in-view {
-      animation: dayAppear 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.025s);
+      animation: dayAppear 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 0.022s);
     }
 
-    /* Сердце: появляется и затем бесконечно пульсирует */
+    /* Сердце: появляется и бесконечно пульсирует */
     .js .anim-heart {
       transform: scale(0.2);
       opacity: 0;
     }
     .js .anim-heart.in-view {
       animation:
-        heartPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 0.025s + 0.15s) forwards,
-        heartPulse 1.5s ease-in-out calc(var(--i, 0) * 0.025s + 1.05s) infinite;
+        heartPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 0.022s + 0.15s) forwards,
+        heartPulse 1.5s ease-in-out calc(var(--i, 0) * 0.022s + 1.05s) infinite;
     }
 
     @keyframes revealLeftToRight {
@@ -365,44 +373,36 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes fadeScale {
-      0% { opacity: 0; transform: scale(0.95) translateY(16px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+    @keyframes watermarkAppear {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(-2deg) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-2deg) scale(1);
+      }
     }
 
     @keyframes dayAppear {
-      0% { opacity: 0; transform: translateY(10px) scale(0.92); }
+      0% { opacity: 0; transform: translateY(8px) scale(0.92); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes heartPop {
-      0% {
-        opacity: 0;
-        transform: scale(0.2);
-      }
-      70% {
-        opacity: 1;
-        transform: scale(1.12);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
+      0% { opacity: 0; transform: scale(0.2); }
+      70% { opacity: 1; transform: scale(1.12); }
+      100% { opacity: 1; transform: scale(1); }
     }
 
     @keyframes heartPulse {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.15);
-      }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
     }
 
-    /* На очень узких экранах корректируем, чтобы имена не ломались */
     @media (max-width: 360px) {
       .names-line {
-        font-size: clamp(1.45rem, 7.6vw, 1.75rem);
+        font-size: clamp(1.35rem, 7vw, 1.65rem);
         letter-spacing: 0.04em;
         padding-left: 0.04em;
       }
@@ -413,7 +413,8 @@
       .js .anim-names,
       .js .anim-heading-block,
       .js .anim-text,
-      .js .anim-cal-hero,
+      .js .anim-cal-date,
+      .js .anim-watermark,
       .js .anim-weekday,
       .js .anim-day,
       .js .anim-heart {
@@ -422,17 +423,20 @@
         clip-path: none !important;
         animation: none !important;
       }
+      .js .anim-watermark {
+        transform: translate(-50%, -50%) rotate(-2deg) !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- ПЕРВЫЙ ЭКРАН: фото + имена -->
+  <!-- ПЕРВЫЙ ЭКРАН: фото Изображение 4.jpeg + имена -->
   <section class="hero">
     <div class="photo-arch-wrap">
       <img
         class="arch-photo"
-        src="Изображение 3.jpeg"
+        src="Изображение 4.jpeg"
         alt="Алексей и Ирина"
       >
     </div>
@@ -457,71 +461,75 @@
       радость создания нашей семьи, теплоту объятий и счастье этого торжества.
     </p>
 
-    <!-- Календарь: сентябрь 2027 -->
+    <!-- Календарь в стиле референса -->
     <section class="calendar" aria-label="Календарь на сентябрь 2027">
 
-      <div class="calendar-hero anim anim-cal-hero">
-        <div class="calendar-year" aria-hidden="true">2027</div>
-        <div class="calendar-month">Сентябрь</div>
-      </div>
+      <!-- Верхняя дата -->
+      <div class="calendar-date anim anim-cal-date">11.09.2027</div>
 
+      <!-- Дни недели -->
       <div class="calendar-weekdays" aria-hidden="true">
-        <div class="calendar-weekday anim anim-weekday" style="--i:0">ПН</div>
-        <div class="calendar-weekday anim anim-weekday" style="--i:1">ВТ</div>
-        <div class="calendar-weekday anim anim-weekday" style="--i:2">СР</div>
-        <div class="calendar-weekday anim anim-weekday" style="--i:3">ЧТ</div>
-        <div class="calendar-weekday anim anim-weekday" style="--i:4">ПТ</div>
-        <div class="calendar-weekday anim anim-weekday" style="--i:5">СБ</div>
-        <div class="calendar-weekday anim anim-weekday" style="--i:6">ВС</div>
+        <div class="calendar-weekday anim anim-weekday" style="--i:0">пн</div>
+        <div class="calendar-weekday anim anim-weekday" style="--i:1">вт</div>
+        <div class="calendar-weekday anim anim-weekday" style="--i:2">ср</div>
+        <div class="calendar-weekday anim anim-weekday" style="--i:3">чт</div>
+        <div class="calendar-weekday anim anim-weekday" style="--i:4">пт</div>
+        <div class="calendar-weekday anim anim-weekday" style="--i:5">сб</div>
+        <div class="calendar-weekday anim anim-weekday" style="--i:6">вс</div>
       </div>
 
-      <!-- Сентябрь 2027: 1 число — среда; 11 — суббота -->
-      <div class="calendar-grid">
-        <div class="day empty" aria-hidden="true"></div>
-        <div class="day empty" aria-hidden="true"></div>
+      <!-- Сетка + водяной знак «сентябрь» -->
+      <div class="calendar-grid-wrap">
+        <div class="calendar-watermark anim anim-watermark" aria-hidden="true">сентябрь</div>
 
-        <div class="day anim anim-day" style="--i:1">1</div>
-        <div class="day anim anim-day" style="--i:2">2</div>
-        <div class="day anim anim-day" style="--i:3">3</div>
-        <div class="day anim anim-day" style="--i:4">4</div>
-        <div class="day anim anim-day" style="--i:5">5</div>
+        <!-- Сентябрь 2027: 1 число — среда; 11 — суббота -->
+        <div class="calendar-grid">
+          <div class="day empty" aria-hidden="true"></div>
+          <div class="day empty" aria-hidden="true"></div>
 
-        <div class="day anim anim-day" style="--i:6">6</div>
-        <div class="day anim anim-day" style="--i:7">7</div>
-        <div class="day anim anim-day" style="--i:8">8</div>
-        <div class="day anim anim-day" style="--i:9">9</div>
-        <div class="day anim anim-day" style="--i:10">10</div>
+          <div class="day anim anim-day" style="--i:1">1</div>
+          <div class="day anim anim-day" style="--i:2">2</div>
+          <div class="day anim anim-day" style="--i:3">3</div>
+          <div class="day anim anim-day" style="--i:4">4</div>
+          <div class="day anim anim-day" style="--i:5">5</div>
 
-        <!-- Выделенная дата 11 с пульсирующим сердцем -->
-        <div class="day highlight anim anim-day" style="--i:11">
-          <svg class="heart-bg anim anim-heart" style="--i:11" viewBox="0 0 32 30" aria-hidden="true">
-            <path d="M16 29 C16 29 2 19.5 2 10.5 C2 5.8 5.8 2 10.5 2 C13.2 2 15.1 3.4 16 5.3 C16.9 3.4 18.8 2 21.5 2 C26.2 2 30 5.8 30 10.5 C30 19.5 16 29 16 29 Z"/>
-          </svg>
-          <span class="day-num">11</span>
+          <div class="day anim anim-day" style="--i:6">6</div>
+          <div class="day anim anim-day" style="--i:7">7</div>
+          <div class="day anim anim-day" style="--i:8">8</div>
+          <div class="day anim anim-day" style="--i:9">9</div>
+          <div class="day anim anim-day" style="--i:10">10</div>
+
+          <!-- Выделенная дата 11 с пульсирующим сердцем -->
+          <div class="day highlight anim anim-day" style="--i:11">
+            <svg class="heart-bg anim anim-heart" style="--i:11" viewBox="0 0 32 30" aria-hidden="true">
+              <path d="M16 29 C16 29 2 19.5 2 10.5 C2 5.8 5.8 2 10.5 2 C13.2 2 15.1 3.4 16 5.3 C16.9 3.4 18.8 2 21.5 2 C26.2 2 30 5.8 30 10.5 C30 19.5 16 29 16 29 Z"/>
+            </svg>
+            <span class="day-num">11</span>
+          </div>
+
+          <div class="day anim anim-day" style="--i:12">12</div>
+
+          <div class="day anim anim-day" style="--i:13">13</div>
+          <div class="day anim anim-day" style="--i:14">14</div>
+          <div class="day anim anim-day" style="--i:15">15</div>
+          <div class="day anim anim-day" style="--i:16">16</div>
+          <div class="day anim anim-day" style="--i:17">17</div>
+          <div class="day anim anim-day" style="--i:18">18</div>
+          <div class="day anim anim-day" style="--i:19">19</div>
+
+          <div class="day anim anim-day" style="--i:20">20</div>
+          <div class="day anim anim-day" style="--i:21">21</div>
+          <div class="day anim anim-day" style="--i:22">22</div>
+          <div class="day anim anim-day" style="--i:23">23</div>
+          <div class="day anim anim-day" style="--i:24">24</div>
+          <div class="day anim anim-day" style="--i:25">25</div>
+          <div class="day anim anim-day" style="--i:26">26</div>
+
+          <div class="day anim anim-day" style="--i:27">27</div>
+          <div class="day anim anim-day" style="--i:28">28</div>
+          <div class="day anim anim-day" style="--i:29">29</div>
+          <div class="day anim anim-day" style="--i:30">30</div>
         </div>
-
-        <div class="day anim anim-day" style="--i:12">12</div>
-
-        <div class="day anim anim-day" style="--i:13">13</div>
-        <div class="day anim anim-day" style="--i:14">14</div>
-        <div class="day anim anim-day" style="--i:15">15</div>
-        <div class="day anim anim-day" style="--i:16">16</div>
-        <div class="day anim anim-day" style="--i:17">17</div>
-        <div class="day anim anim-day" style="--i:18">18</div>
-        <div class="day anim anim-day" style="--i:19">19</div>
-
-        <div class="day anim anim-day" style="--i:20">20</div>
-        <div class="day anim anim-day" style="--i:21">21</div>
-        <div class="day anim anim-day" style="--i:22">22</div>
-        <div class="day anim anim-day" style="--i:23">23</div>
-        <div class="day anim anim-day" style="--i:24">24</div>
-        <div class="day anim anim-day" style="--i:25">25</div>
-        <div class="day anim anim-day" style="--i:26">26</div>
-
-        <div class="day anim anim-day" style="--i:27">27</div>
-        <div class="day anim anim-day" style="--i:28">28</div>
-        <div class="day anim anim-day" style="--i:29">29</div>
-        <div class="day anim anim-day" style="--i:30">30</div>
       </div>
 
     </section>

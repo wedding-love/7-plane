@@ -2,130 +2,271 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Фото с эффектом арки</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Адаптивный эффект арки</title>
   <style>
+    :root {
+      --page-bg: #d6d3cb;
+      --card-bg: #ffffff;
+      /* Автоматический размер арки: не шире 86% экрана, не выше 52% высоты экрана, максимум 420px */
+      --arch-w: min(86vw, 52vh, 420px);
+      --arch-w: min(86vw, 52dvh, 420px);
+      --arch-radius-top: 6% 6%;
+      --arch-radius-bottom: 50% 50% / 46% 46%;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--page-bg) !important;
+      overflow-x: hidden;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
 
     body {
-      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      /* Бежево-серый фон как на скриншоте */
-      background-color: #d8d5cc;
-      font-family: system-ui, -apple-system, sans-serif;
-      overflow: hidden;
     }
 
-    /* Белая карточка-основа */
-    .card {
-      width: min(360px, 88vw);
-      background-color: #ffffff;
-      border-radius: 18px;
-      /* Отступ снизу, чтобы белый фон выглядывал под аркой */
-      padding-bottom: 42px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: cardAppear 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    /* Центрирующая сцена с учётом безопасных зон экрана */
+    .scene {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(24px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
     }
 
-    @keyframes cardAppear {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Маска с формой: скруглённый верх + полукруглый низ */
-    .photo-mask {
+    /* Контейнер всей композиции */
+    .arch-wrap {
       position: relative;
-      width: 100%;
-      height: 440px;
-      overflow: hidden;
-      border-radius: 18px 18px 50% 50% / 18px 18px 48% 48%;
-      background-color: #1a1a1a;
-      cursor: pointer;
+      width: var(--arch-w);
+      max-width: 100%;
+      flex-shrink: 0;
+      user-select: none;
     }
 
-    /* Само фото */
-    .photo-mask img {
+    /* Белая подложка, выглядывающая снизу из-под арки */
+    .arch-backing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      /* Выступ белого снизу пропорционален ширине арки */
+      bottom: calc(var(--arch-w) * -0.085);
+      background-color: var(--card-bg);
+      border-radius:
+        var(--arch-radius-top)
+        var(--arch-radius-top)
+        4% 4% / 3% 3%;
+      z-index: 1;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Маска-арка, обрезающая фото */
+    .arch-photo {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-      /* Ч/Б эффект как на референсе */
-      filter: grayscale(100%) contrast(1.06);
-      transform: scale(1.04);
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-                  filter 0.4s ease;
-      will-change: transform;
-      /* Запрет перетаскивания картинки */
-      user-select: none;
+      aspect-ratio: 340 / 430;
+      border-radius:
+        var(--arch-radius-top)
+        var(--arch-radius-top)
+        var(--arch-radius-bottom);
+      overflow: hidden;
+      background-color: #1b1b1b;
+      cursor: pointer;
+      /* На тач-устройствах разрешаем двигать фото пальцем внутри маски */
+      touch-action: none;
+    }
+
+    /* Слой с фоновым фото. Увеличен на 15% с каждой стороны, чтобы было куда сдвигать */
+    .photo-bg {
+      position: absolute;
+      top: -15%;
+      left: -15%;
+      width: 130%;
+      height: 130%;
+      background-image: url("Изображение%202.jpeg");
+      background-size: cover;
+      background-position: center 20%;
+      background-repeat: no-repeat;
+      filter: grayscale(100%) contrast(1.08);
+      will-change: transform, filter;
+      transform: translate3d(0, 0, 0) scale(1.02);
+      transition: filter 0.4s ease;
       pointer-events: none;
     }
 
-    /* При наведении чуть увеличивается */
-    .photo-mask:hover img {
-      filter: grayscale(100%) contrast(1.1);
+    /* Цветной режим по клику/тапу */
+    .arch-photo.color-mode .photo-bg {
+      filter: grayscale(0%) contrast(1.03);
     }
 
-    /* Класс для цветного режима (по клику, если нужно) */
-    .photo-mask.color-mode img {
-      filter: grayscale(0%) contrast(1.02);
-    }
-
-    /* Адаптив для высоких/узких экранов */
-    @media (max-width: 480px) {
-      .photo-mask {
-        height: 390px;
+    /* Очень низкие/альбомные экраны: чуть уменьшаем белый выступ */
+    @media (max-height: 430px) and (orientation: landscape) {
+      :root {
+        --arch-w: min(58vw, 68vh, 320px);
+        --arch-w: min(58vw, 68dvh, 320px);
+      }
+      .arch-backing {
+        bottom: calc(var(--arch-w) * -0.06);
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="card">
-    <div class="photo-mask" id="photoMask">
-      <!-- Убедитесь, что файл лежит в той же папке и называется точно "Изображение 2.jpeg" -->
-      <img src="Изображение 2.jpeg" alt="Пара" id="photo">
+  <div class="scene">
+    <div class="arch-wrap">
+      <div class="arch-backing"></div>
+      <div class="arch-photo" id="archPhoto" role="button" aria-label="Фото пары">
+        <div class="photo-bg" id="photoBg"></div>
+      </div>
     </div>
   </div>
 
   <script>
-    const mask = document.getElementById('photoMask');
-    const photo = document.getElementById('photo');
+    const archPhoto = document.getElementById('archPhoto');
+    const photoBg = document.getElementById('photoBg');
 
-    // Параллакс при движении мыши внутри маски
-    mask.addEventListener('mousemove', (e) => {
-      const rect = mask.getBoundingClientRect();
-      // Нормализуем координаты от -1 до 1
-      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    // Целевые и текущие координаты для плавной инерции
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+    let maxShift = 30;
 
-      const moveX = x * -12; // смещение по X
-      const moveY = y * -12; // смещение по Y
+    let pointerActive = false;
+    let lastInteraction = performance.now();
+    let startTime = performance.now();
 
-      photo.style.transition = 'transform 0.12s ease-out, filter 0.4s ease';
-      photo.style.transform = `scale(1.1) translate(${moveX}px, ${moveY}px)`;
+    // Пересчёт максимального сдвига под текущий размер фото
+    function updateMaxShift() {
+      const w = archPhoto.clientWidth || 340;
+      // 9% от ширины, но не меньше 12px и не больше 42px
+      maxShift = Math.max(12, Math.min(42, w * 0.09));
+    }
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateMaxShift).observe(archPhoto);
+    } else {
+      window.addEventListener('resize', updateMaxShift);
+    }
+    updateMaxShift();
+
+    // 1. Мышь / стилус на десктопе
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return; // тач обрабатываем отдельно
+      pointerActive = true;
+      lastInteraction = performance.now();
+
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;  // -1..1
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      targetX = nx * -maxShift;
+      targetY = ny * -maxShift;
     });
 
-    // Плавный возврат в исходное положение
-    mask.addEventListener('mouseleave', () => {
-      photo.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease';
-      photo.style.transform = 'scale(1.04) translate(0px, 0px)';
+    window.addEventListener('pointerleave', () => {
+      pointerActive = false;
+      targetX = 0;
+      targetY = 0;
     });
 
-    // По клику переключаем между Ч/Б и цветным (опционально)
-    mask.addEventListener('click', () => {
-      mask.classList.toggle('color-mode');
+    // 2. Касание / перетаскивание пальцем внутри арки
+    let isDragging = false;
+    let downX = 0, downY = 0, movedDist = 0;
+
+    archPhoto.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+      isDragging = true;
+      movedDist = 0;
+      downX = e.clientX;
+      downY = e.clientY;
+      pointerActive = true;
+      lastInteraction = performance.now();
+    });
+
+    archPhoto.addEventListener('pointermove', (e) => {
+      if (!isDragging || (e.pointerType !== 'touch' && e.pointerType !== 'pen')) return;
+      const rect = archPhoto.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+
+      targetX = Math.max(-1, Math.min(1, nx)) * -maxShift;
+      targetY = Math.max(-1, Math.min(1, ny)) * -maxShift;
+
+      movedDist = Math.max(movedDist, Math.hypot(e.clientX - downX, e.clientY - downY));
+      lastInteraction = performance.now();
+    });
+
+    function endDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      pointerActive = false;
+      targetX = 0;
+      targetY = 0;
+    }
+
+    archPhoto.addEventListener('pointerup', endDrag);
+    archPhoto.addEventListener('pointercancel', endDrag);
+
+    // 3. Гироскоп / наклон устройства (если поддерживается браузером)
+    window.addEventListener('deviceorientation', (e) => {
+      if (isDragging) return;
+      // gamma: наклон влево/вправо (-90..90), beta: вперёд/назад (-180..180)
+      if (typeof e.gamma === 'number' && typeof e.beta === 'number') {
+        const nx = Math.max(-1, Math.min(1, e.gamma / 25));
+        const ny = Math.max(-1, Math.min(1, (e.beta - 45) / 35));
+        targetX = nx * -maxShift;
+        targetY = ny * -maxShift;
+        lastInteraction = performance.now();
+      }
+    });
+
+    // 4. Плавный цикл анимации + автоматическое «дыхание», когда нет ввода
+    function animate(now) {
+      const elapsed = (now - startTime) * 0.001;
+      const idle = now - lastInteraction > 1200 && !isDragging;
+
+      let idleX = 0, idleY = 0;
+      if (idle) {
+        idleX = Math.sin(elapsed * 0.8) * (maxShift * 0.35);
+        idleY = Math.cos(elapsed * 0.6) * (maxShift * 0.28);
+      }
+
+      const finalTargetX = targetX + idleX;
+      const finalTargetY = targetY + idleY;
+
+      // Плавное сглаживание
+      currentX += (finalTargetX - currentX) * 0.085;
+      currentY += (finalTargetY - currentY) * 0.085;
+
+      photoBg.style.transform =
+        `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) scale(1.03)`;
+
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+
+    // 5. Переключение Ч/Б <-> цвет по клику/тапу (если это не перетаскивание)
+    archPhoto.addEventListener('click', (e) => {
+      if (movedDist > 8) return;
+      archPhoto.classList.toggle('color-mode');
     });
   </script>
 

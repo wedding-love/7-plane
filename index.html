@@ -27,7 +27,7 @@
       text-rendering: optimizeLegibility;
     }
 
-    /* ================= ПЕРВЫЙ ЭКРАН: ФОТО + ИМЕНА + МУЗЫКА ================= */
+    /* ================= ПЕРВЫЙ ЭКРАН ================= */
     .hero {
       position: relative;
       width: 100%;
@@ -46,8 +46,8 @@
       width: 100%;
       max-width: 100vw;
       flex: 1 1 auto;
-      min-height: 60vh;
-      min-height: 60dvh;
+      min-height: 56vh;
+      min-height: 56dvh;
       overflow: hidden;
       border-radius: 0 0 50% 50% / 0 0 26% 26%;
       background: #1a1a1a;
@@ -74,23 +74,15 @@
       max-width: 1200px;
       flex-shrink: 0;
       padding:
-        clamp(12px, 2.2vw, 24px)
+        clamp(10px, 2vw, 22px)
         clamp(10px, 3vw, 32px)
-        max(clamp(16px, 2.5vw, 28px), env(safe-area-inset-bottom));
+        max(clamp(14px, 2.4vw, 26px), env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       background: #ffffff;
-    }
-
-    /* Строка: имена + значок музыки */
-    .names-row {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(8px, 1.8vw, 18px);
-      max-width: 100%;
+      gap: clamp(10px, 2vw, 18px);
     }
 
     .names-line {
@@ -110,85 +102,16 @@
       padding: 0 0.04em;
     }
 
-    /* Кнопка-значок музыки после имён */
-    .music-toggle {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: clamp(34px, 5.5vw, 48px);
-      height: clamp(34px, 5.5vw, 48px);
-      border-radius: 50%;
-      color: #1b1b1b;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.3s ease,
-                  color 0.3s ease;
-      flex-shrink: 0;
-      padding: 0;
-    }
-
-    .music-toggle:hover {
-      background: rgba(0, 0, 0, 0.05);
-      transform: scale(1.08);
-    }
-
-    .music-toggle:active {
-      transform: scale(0.96);
-    }
-
-    .music-toggle svg {
-      width: 68%;
-      height: 68%;
-      display: block;
-    }
-
-    /* Активное состояние (музыка играет) */
-    .music-toggle.playing {
-      color: #111111;
-      animation: musicBeat 1.6s ease-in-out infinite;
-    }
-
-    @keyframes musicBeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.12); }
-    }
-
-    /* ================= ПЛЕЕР (РАСКРЫВАЕТСЯ ПО КЛИКУ) ================= */
-    .player-collapse {
-      width: 100%;
-      max-width: 340px;
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transform: translateY(-8px);
-      transition:
-        max-height 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.45s ease,
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        margin-top 0.45s ease;
-      margin-top: 0;
-    }
-
-    .player-collapse.open {
-      max-height: 240px;
-      opacity: 1;
-      transform: translateY(0);
-      margin-top: clamp(10px, 2vw, 18px);
-    }
-
+    /* ================= ПЛЕЕР (ВСЕГДА ВИДЕН) ================= */
     .music-player {
-      width: 100%;
+      width: min(88vw, 340px);
       background: #ffffff;
-      padding: 4px 6px 2px;
+      padding: 0 4px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
     }
 
-    /* Верхняя строка с сердечком справа */
     .player-top {
       display: flex;
       justify-content: flex-end;
@@ -200,9 +123,9 @@
       border: 0;
       background: transparent;
       cursor: pointer;
-      padding: 4px;
+      padding: 2px;
       color: #141414;
-      transition: transform 0.3s ease, color 0.3s ease;
+      transition: transform 0.3s ease;
       line-height: 0;
     }
 
@@ -211,14 +134,9 @@
     }
 
     .player-like svg {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       display: block;
-      fill: #141414;
-      transition: fill 0.3s ease;
-    }
-
-    .player-like.liked svg {
       fill: #141414;
     }
 
@@ -226,7 +144,7 @@
     .progress-wrap {
       position: relative;
       width: 100%;
-      height: 18px;
+      height: 16px;
       display: flex;
       align-items: center;
     }
@@ -235,7 +153,7 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 1.8px;
+      height: 1.6px;
       background: #1a1a1a;
       outline: none;
       border-radius: 2px;
@@ -243,7 +161,6 @@
       margin: 0;
     }
 
-    /* Точка-ползунок на полосе */
     .progress-input::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -266,12 +183,12 @@
       box-shadow: 0 0 0 2px #ffffff;
     }
 
-    /* Кнопки управления */
+    /* Кнопки управления: prev, play, next, repeat */
     .player-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 4px;
+      padding: 0 12px;
     }
 
     .ctrl-btn {
@@ -305,10 +222,10 @@
     }
 
     .ctrl-btn:not(.active-mode) {
-      opacity: 0.75;
+      opacity: 0.7;
     }
 
-    /* Большая центральная кнопка Play / Pause */
+    /* Центральная кнопка Play / Pause */
     .ctrl-play {
       width: 46px;
       height: 46px;
@@ -346,7 +263,6 @@
       gap: clamp(14px, 2.8vw, 26px);
     }
 
-    /* ================= ЗАГОЛОВОК ================= */
     .heading-block {
       width: 100%;
       margin-top: clamp(14px, 3vw, 32px);
@@ -364,7 +280,6 @@
       color: #1f1f1f;
     }
 
-    /* ================= ТЕКСТ ПРИГЛАШЕНИЯ ================= */
     .invite-text {
       font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
       font-weight: 300;
@@ -385,7 +300,7 @@
       align-items: center;
     }
 
-    /* «СЕНТЯБРЬ» сверху — тем же шрифтом и размером, что «Дорогие родные!» */
+    /* «СЕНТЯБРЬ» сверху — шрифт и размер как у «Дорогие родные!» */
     .calendar-month-top {
       font-family: 'Cormorant', Georgia, serif;
       font-weight: 300;
@@ -398,7 +313,6 @@
       margin-bottom: clamp(14px, 2.6vw, 24px);
     }
 
-    /* Дни недели */
     .calendar-weekdays {
       width: 100%;
       display: grid;
@@ -441,7 +355,7 @@
       pointer-events: none;
     }
 
-    /* Выделенная дата 11 — чёрное пульсирующее сердце */
+    /* Выделенная дата 11 — пульсирующее сердце */
     .day.highlight {
       z-index: 1;
     }
@@ -516,7 +430,6 @@
       animation-delay: calc(var(--i, 0) * 0.022s);
     }
 
-    /* Сердце: появляется и бесконечно пульсирует */
     .js .anim-heart {
       transform: scale(0.2);
       opacity: 0;
@@ -601,9 +514,6 @@
         clip-path: none !important;
         animation: none !important;
       }
-      .music-toggle.playing {
-        animation: none;
-      }
     }
   </style>
 </head>
@@ -620,86 +530,58 @@
     </div>
 
     <div class="hero-caption">
-      <div class="names-row">
-        <h1 class="names-line anim anim-names">Алексей <span class="amp">&amp;</span> Ирина</h1>
+      <h1 class="names-line anim anim-names">Алексей <span class="amp">&amp;</span> Ирина</h1>
 
-        <!-- Значок музыки после имён -->
-        <button
-          type="button"
-          class="music-toggle"
-          id="musicToggle"
-          aria-label="Включить музыку"
-          aria-expanded="false"
-          aria-controls="playerCollapse"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 18V6l11-2v12"/>
-            <circle cx="6.5" cy="18" r="2.5"/>
-            <circle cx="17.5" cy="16" r="2.5"/>
-          </svg>
-        </button>
-      </div>
+      <!-- Плеер сразу виден, без значка раскрытия и без shuffle -->
+      <div class="music-player" role="region" aria-label="Музыкальный плеер">
+        <div class="player-top">
+          <button type="button" class="player-like" id="likeBtn" aria-label="Нравится">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </button>
+        </div>
 
-      <!-- Раскрывающийся плеер как на фото -->
-      <div class="player-collapse" id="playerCollapse">
-        <div class="music-player" role="region" aria-label="Музыкальный плеер">
-          <div class="player-top">
-            <button type="button" class="player-like" id="likeBtn" aria-label="Нравится">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-              </svg>
-            </button>
-          </div>
+        <div class="progress-wrap">
+          <input
+            type="range"
+            class="progress-input"
+            id="progressBar"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Перемотка трека"
+          >
+        </div>
 
-          <div class="progress-wrap">
-            <input
-              type="range"
-              class="progress-input"
-              id="progressBar"
-              min="0"
-              max="100"
-              value="0"
-              step="0.1"
-              aria-label="Перемотка трека"
-            >
-          </div>
+        <div class="player-controls">
+          <button type="button" class="ctrl-btn" id="prevBtn" aria-label="В начало">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 5h2v14H6V5zm3.5 7L18 5v14L9.5 12z"/>
+            </svg>
+          </button>
 
-          <div class="player-controls">
-            <button type="button" class="ctrl-btn active-mode" id="shuffleBtn" aria-label="Перемешать">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
-              </svg>
-            </button>
+          <button type="button" class="ctrl-btn ctrl-play" id="playBtn" aria-label="Воспроизвести">
+            <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7L8 5z"/>
+            </svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none" aria-hidden="true">
+              <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/>
+            </svg>
+          </button>
 
-            <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Предыдущий">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 5h2v14H6V5zm3.5 7L18 5v14L9.5 12z"/>
-              </svg>
-            </button>
+          <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Далее">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 5h2v14h-2V5zm-1.5 7L6 5v14l8.5-7z"/>
+            </svg>
+          </button>
 
-            <button type="button" class="ctrl-btn ctrl-play" id="playBtn" aria-label="Воспроизвести">
-              <!-- Иконка Play -->
-              <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8 5v14l11-7L8 5z"/>
-              </svg>
-              <!-- Иконка Pause (скрыта изначально) -->
-              <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none" aria-hidden="true">
-                <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/>
-              </svg>
-            </button>
-
-            <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Следующий">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M16 5h2v14h-2V5zm-1.5 7L6 5v14l8.5-7z"/>
-              </svg>
-            </button>
-
-            <button type="button" class="ctrl-btn active-mode" id="repeatBtn" aria-label="Повтор">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M17 2l4 4-4 4V7H7a3 3 0 00-3 3v1H2v-1a5 5 0 015-5h10V2zM7 22l-4-4 4-4v3h10a3 3 0 003-3v-1h2v1a5 5 0 01-5 5H7v3z"/>
-              </svg>
-            </button>
-          </div>
+          <button type="button" class="ctrl-btn active-mode" id="repeatBtn" aria-label="Повтор">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17 2l4 4-4 4V7H7a3 3 0 00-3 3v1H2v-1a5 5 0 015-5h10V2zM7 22l-4-4 4-4v3h10a3 3 0 003-3v-1h2v1a5 5 0 01-5 5H7v3z"/>
+            </svg>
+          </button>
         </div>
       </div>
     </div>
@@ -720,7 +602,7 @@
       радость создания нашей семьи, теплоту объятий и счастье этого торжества.
     </p>
 
-    <!-- Календарь: СЕНТЯБРЬ сверху, без даты и без водяного знака -->
+    <!-- Календарь: СЕНТЯБРЬ сверху, без верхней даты и водяного знака -->
     <section class="calendar" aria-label="Календарь на сентябрь 2027">
 
       <div class="calendar-month-top anim anim-cal-month">Сентябрь</div>
@@ -815,42 +697,21 @@
 
     /* ================= Музыкальный плеер ================= */
     const audio = document.getElementById('bgAudio');
-    const musicToggle = document.getElementById('musicToggle');
-    const playerCollapse = document.getElementById('playerCollapse');
     const playBtn = document.getElementById('playBtn');
     const playIcon = document.getElementById('playIcon');
     const pauseIcon = document.getElementById('pauseIcon');
     const progressBar = document.getElementById('progressBar');
     const likeBtn = document.getElementById('likeBtn');
-    const shuffleBtn = document.getElementById('shuffleBtn');
     const repeatBtn = document.getElementById('repeatBtn');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
 
-    let isOpen = false;
-    let shuffleOn = true;
     let repeatOn = true;
 
-    // Раскрытие/сворачивание плеера
-    musicToggle.addEventListener('click', () => {
-      isOpen = !isOpen;
-      playerCollapse.classList.toggle('open', isOpen);
-      musicToggle.setAttribute('aria-expanded', String(isOpen));
-
-      if (isOpen) {
-        // При первом раскрытии можно сразу запустить воспроизведение по желанию пользователя
-        if (audio.paused) {
-          audio.play().catch(() => {});
-        }
-      }
-    });
-
-    // Play / Pause
     function updatePlayUI() {
       const playing = !audio.paused;
       playIcon.style.display = playing ? 'none' : 'block';
       pauseIcon.style.display = playing ? 'block' : 'none';
-      musicToggle.classList.toggle('playing', playing);
       playBtn.setAttribute('aria-label', playing ? 'Пауза' : 'Воспроизвести');
     }
 
@@ -865,7 +726,6 @@
     audio.addEventListener('play', updatePlayUI);
     audio.addEventListener('pause', updatePlayUI);
 
-    // Прогресс
     audio.addEventListener('timeupdate', () => {
       if (!audio.duration || Number.isNaN(audio.duration)) return;
       progressBar.value = (audio.currentTime / audio.duration) * 100;
@@ -876,15 +736,8 @@
       audio.currentTime = (progressBar.value / 100) * audio.duration;
     });
 
-    // Сердечко (лайк)
     likeBtn.addEventListener('click', () => {
       likeBtn.classList.toggle('liked');
-    });
-
-    // Shuffle / Repeat (визуально + логика для одного трека)
-    shuffleBtn.addEventListener('click', () => {
-      shuffleOn = !shuffleOn;
-      shuffleBtn.classList.toggle('active-mode', shuffleOn);
     });
 
     repeatBtn.addEventListener('click', () => {
@@ -893,7 +746,6 @@
       repeatBtn.classList.toggle('active-mode', repeatOn);
     });
 
-    // Prev / Next для одного трека — перемотка в начало / повтор
     prevBtn.addEventListener('click', () => {
       audio.currentTime = 0;
       if (audio.paused) audio.play().catch(() => {});
@@ -904,7 +756,6 @@
       if (audio.paused) audio.play().catch(() => {});
     });
 
-    // Если браузер не дал автоплей до клика — стартуем по первому действию
     updatePlayUI();
   </script>
 

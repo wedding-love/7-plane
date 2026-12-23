@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Алексей & Ирина — wedding Day</title>
+  <title>Алексей &amp; Ирина — Wedding Day</title>
 
-  <!-- Дорогие современные шрифты с поддержкой кириллицы -->
+  <!-- Шрифты с поддержкой кириллицы: Oranienbaum (Didone как на референсе), Prata, Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Oranienbaum&family=Prata&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -22,8 +22,9 @@
       min-height: 100%;
       background: #ffffff;
       overflow-x: hidden;
-      color: #1a1a1a;
+      color: #1f1f1f;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     /* Фото: вся ширина экрана, без отступов сверху и по бокам */
@@ -41,63 +42,91 @@
       -webkit-user-drag: none;
     }
 
-    /* Блок с текстом под фото */
+    /* Блок под фото */
     .wedding-info {
       width: 100%;
-      padding: clamp(20px, 5vw, 60px) clamp(20px, 5vw, 64px) clamp(36px, 7vw, 80px);
+      padding:
+        clamp(22px, 5vw, 56px)
+        clamp(18px, 5vw, 64px)
+        max(44px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: clamp(10px, 2vw, 22px);
-      overflow: hidden; /* чтобы анимация сдвига не давала горизонтальный скролл */
+      align-items: center;
+      gap: clamp(16px, 3vw, 30px);
+      overflow: hidden;
     }
 
-    /* Имена: крупный дорогой шрифт с засечками */
-    .names {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(2.1rem, 7.5vw, 5.2rem);
-      line-height: 1.08;
-      letter-spacing: 0.01em;
-      text-align: left;
-      align-self: flex-start;
-      color: #141414;
-
-      /* Анимация: постепенное появление слева направо */
+    /* Обёртка для анимации имён слева направо */
+    .names-reveal {
+      width: min(92vw, 680px);
       opacity: 0;
-      transform: translateX(-48px);
+      transform: translateX(-32px);
       clip-path: inset(0 100% 0 0);
-      animation: revealLeftToRight 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+      animation: revealNamesLeftToRight 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
     }
 
-    .names .amp {
-      font-style: italic;
+    .names-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* Основные буквы: высококонтрастный Didone-шрифт с кириллицей */
+    .name-text {
+      font-family: 'Oranienbaum', 'Prata', 'Playfair Display', Georgia, serif;
       font-weight: 400;
-      color: #8c7a6b; /* благородный приглушённый акцент для амперсанда */
-      padding: 0 0.08em;
+      fill: #1e1e1e;
     }
 
-    /* Фраза wedding Day: лёгкий современный гротеск с разрядкой */
+    /* Тонкие декоративные линии-связки между буквами */
+    .swash {
+      fill: none;
+      stroke: #2b2b2b;
+      stroke-width: 1.05;
+      stroke-linecap: round;
+      opacity: 0.78;
+    }
+
+    .swash-light {
+      fill: none;
+      stroke: #2b2b2b;
+      stroke-width: 0.85;
+      stroke-linecap: round;
+      opacity: 0.55;
+    }
+
+    /* Серый «набросочный» амперсанд как на референсе */
+    .ampersand {
+      fill: none;
+      stroke: #b6b6b6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Фраза wedding Day: справа, появляется справа налево */
     .wedding-day {
-      font-family: 'Montserrat', sans-serif;
+      width: min(92vw, 680px);
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
       font-weight: 300;
-      font-size: clamp(0.95rem, 2.8vw, 2rem);
-      letter-spacing: 0.32em;
+      font-size: clamp(0.85rem, 2.3vw, 1.45rem);
+      letter-spacing: 0.34em;
       text-transform: uppercase;
       text-align: right;
-      align-self: flex-end;
-      color: #3a3a3a;
+      color: #3e3e3e;
+      padding-right: 0.2em;
+      white-space: nowrap;
 
-      /* Анимация: постепенное появление справа налево */
       opacity: 0;
-      transform: translateX(48px);
+      transform: translateX(32px);
       clip-path: inset(0 0 0 100%);
-      animation: revealRightToLeft 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+      animation: revealDateRightToLeft 1.7s cubic-bezier(0.16, 1, 0.3, 1) 1.15s forwards;
     }
 
-    @keyframes revealLeftToRight {
+    @keyframes revealNamesLeftToRight {
       0% {
         opacity: 0;
-        transform: translateX(-48px);
+        transform: translateX(-32px);
         clip-path: inset(0 100% 0 0);
       }
       100% {
@@ -107,10 +136,10 @@
       }
     }
 
-    @keyframes revealRightToLeft {
+    @keyframes revealDateRightToLeft {
       0% {
         opacity: 0;
-        transform: translateX(48px);
+        transform: translateX(32px);
         clip-path: inset(0 0 0 100%);
       }
       100% {
@@ -120,16 +149,15 @@
       }
     }
 
-    /* На узких телефонах уменьшаем разрядку, чтобы текст не переносился некрасиво */
-    @media (max-width: 480px) {
+    @media (max-width: 420px) {
       .wedding-day {
         letter-spacing: 0.24em;
       }
     }
 
-    /* Если пользователь отключил анимации в системе */
     @media (prefers-reduced-motion: reduce) {
-      .names, .wedding-day {
+      .names-reveal,
+      .wedding-day {
         animation: none;
         opacity: 1;
         transform: none;
@@ -140,6 +168,7 @@
 </head>
 <body>
 
+  <!-- Фото на всю ширину экрана, статично -->
   <img
     class="arch-photo"
     src="Изображение 2.jpeg"
@@ -147,8 +176,52 @@
   >
 
   <section class="wedding-info">
-    <h1 class="names">Алексей <span class="amp">&amp;</span> Ирина</h1>
+
+    <!-- Имена в стиле референса: АЛЕКСЕЙ / & ИРИНА -->
+    <div class="names-reveal">
+      <svg class="names-svg" viewBox="0 0 640 270" role="img" aria-label="Алексей и Ирина">
+        <!-- Верхняя строка: АЛЕКСЕЙ -->
+        <text
+          class="name-text"
+          x="80"
+          y="105"
+          font-size="88"
+          textLength="480"
+          lengthAdjust="spacing"
+        >АЛЕКСЕЙ</text>
+
+        <!-- Тонкие каллиграфические связки поверх букв (верхняя строка) -->
+        <path class="swash" d="M 76 96 C 138 66, 182 118, 246 94 C 310 70, 356 112, 420 92 C 484 72, 536 110, 572 84" />
+        <path class="swash-light" d="M 150 106 C 205 86, 252 112, 310 102 C 375 90, 430 98, 495 92" />
+
+        <!-- Нижняя строка: серый скетчевый амперсанд & -->
+        <g class="ampersand" transform="translate(18, 126)">
+          <!-- Основной контур с наброском в несколько линий -->
+          <path stroke-width="2.1" d="M 44 86 C 68 64, 96 40, 100 20 C 102 6, 86 2, 76 12 C 64 24, 64 52, 78 78 C 92 104, 114 108, 128 92 C 138 80, 136 62, 124 58 C 112 54, 102 66, 104 82 C 106 96, 122 102, 140 88" />
+          <path stroke-width="1.5" opacity="0.85" d="M 39 88 C 64 66, 92 42, 96 21 C 98 9, 84 5, 74 15 C 62 27, 62 54, 77 80 C 91 106, 114 110, 129 94 C 139 82, 137 64, 125 60 C 113 56, 103 68, 105 84 C 107 98, 124 103, 142 90" />
+          <path stroke-width="1.1" opacity="0.7" d="M 48 82 C 70 62, 94 38, 99 18 C 101 8, 88 4, 78 14 C 66 26, 66 52, 80 76 C 94 100, 115 105, 127 90" />
+          <path stroke-width="1" opacity="0.6" d="M 72 22 L 86 68 M 82 14 L 96 66 M 92 10 L 104 58" />
+        </g>
+
+        <!-- Нижняя строка: ИРИНА -->
+        <text
+          class="name-text"
+          x="155"
+          y="200"
+          font-size="88"
+          textLength="370"
+          lengthAdjust="spacing"
+        >ИРИНА</text>
+
+        <!-- Тонкие связки поверх нижней строки -->
+        <path class="swash" d="M 152 190 C 205 166, 245 206, 300 186 C 355 166, 398 202, 452 184 C 488 172, 512 188, 528 176" />
+        <path class="swash-light" d="M 210 196 C 258 180, 304 198, 355 190 C 402 182, 446 190, 492 186" />
+      </svg>
+    </div>
+
+    <!-- Фраза wedding Day -->
     <div class="wedding-day">wedding Day</div>
+
   </section>
 
 </body>

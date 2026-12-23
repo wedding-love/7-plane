@@ -104,7 +104,7 @@
       padding: 0 0.04em;
     }
 
-    /* ================= ПЛЕЕР (СТРОГО ПО ЦЕНТРУ) ================= */
+    /* ================= ПЛЕЕР ================= */
     .music-player {
       width: min(88vw, 340px);
       margin-left: auto;
@@ -167,13 +167,7 @@
       padding: 0 8px;
     }
 
-    .controls-left {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
+    .controls-left,
     .controls-right {
       display: flex;
       align-items: center;
@@ -257,7 +251,7 @@
       padding:
         clamp(24px, 5vw, 56px)
         clamp(16px, 4.5vw, 40px)
-        max(56px, env(safe-area-inset-bottom));
+        0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -379,142 +373,200 @@
       font-weight: 400;
     }
 
-    /* ================= БЛОК МЕСТО ПРОВЕДЕНИЯ (ЧЁРНЫЙ ФОН) ================= */
-    .venue-section {
+    /* ================= БЛОК ЛОКАЦИЯ ================= */
+    .location-section {
       width: 100%;
-      background: #0c0c0c;
+      background: #ffffff;
       padding:
         clamp(40px, 7vw, 84px)
-        clamp(14px, 4vw, 40px)
-        clamp(46px, 8vw, 90px);
+        clamp(16px, 4.5vw, 40px)
+        clamp(20px, 4vw, 40px);
       display: flex;
       justify-content: center;
-      align-items: center;
-      overflow: hidden;
     }
 
-    .venue-stage {
-      position: relative;
-      width: min(92vw, 460px);
-      aspect-ratio: 460 / 560;
-      background: #1a1a1a;
-      overflow: hidden;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Фото локации */
-    .venue-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      filter: brightness(0.88) contrast(1.04);
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    /* Белая карточка поверх фото */
-    .venue-card {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 66%;
-      min-height: 56%;
-      background: #f8f7f4;
-      color: #2b2c25;
-      padding: clamp(12px, 3.2vw, 20px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      z-index: 2;
-      box-shadow: 8px 10px 26px rgba(0, 0, 0, 0.28);
-    }
-
-    /* Тонкая внутренняя рамка как на референсе */
-    .venue-card-inner {
-      position: relative;
-      border: 1px solid rgba(43, 44, 37, 0.28);
-      padding: clamp(12px, 3vw, 20px) clamp(8px, 2.4vw, 16px);
+    .location-inner {
+      width: min(94vw, 480px);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: clamp(6px, 1.6vw, 10px);
-      height: 100%;
+    }
+
+    .location-title {
+      font-family: 'Cormorant', Georgia, serif;
+      font-weight: 300;
+      text-transform: uppercase;
+      font-size: clamp(1.65rem, 5.6vw, 3.4rem);
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+      color: #1f1f1f;
+      margin-bottom: clamp(16px, 3vw, 28px);
+    }
+
+    .location-photo-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: #1a1a1a;
+      margin-bottom: clamp(18px, 3.4vw, 30px);
+    }
+
+    .location-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center;
+      filter: grayscale(100%) contrast(1.05);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .location-name {
+      font-family: 'Cormorant', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.15rem, 3.8vw, 1.75rem);
+      letter-spacing: 0.04em;
+      color: #1f1f1f;
+      line-height: 1.25;
+      margin-bottom: clamp(8px, 1.6vw, 14px);
+    }
+
+    .location-address {
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.82rem, 2.4vw, 1rem);
+      line-height: 1.55;
+      color: #4a4a4a;
+      max-width: 28em;
+      margin-bottom: clamp(18px, 3.4vw, 30px);
+    }
+
+    .location-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: clamp(12px, 2.4vw, 18px) clamp(16px, 3vw, 24px);
+      background: #2c2622;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.82rem, 2.4vw, 1.02rem);
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .location-btn:hover {
+      background: #1b1714;
+      transform: translateY(-1px);
+    }
+
+    /* ================= НОВЫЙ БЛОК: ТАЙМИНГ ДНЯ (ЧЁРНЫЙ БИЛЕТ НА БЕЛОМ ФОНЕ) ================= */
+    .timing-section {
+      width: 100%;
+      background: #ffffff;
+      padding:
+        clamp(36px, 7vw, 80px)
+        clamp(16px, 4.5vw, 40px)
+        max(clamp(56px, 9vw, 100px), env(safe-area-inset-bottom));
+      display: flex;
       justify-content: center;
     }
 
-    .sparkle {
-      font-size: clamp(0.8rem, 2.2vw, 1rem);
-      line-height: 1;
-      color: #2b2c25;
+    .timing-card {
+      position: relative;
+      width: min(90vw, 460px);
+      background: #141414; /* чёрный цвет билета */
+      color: #f5f5f3;
+      padding:
+        clamp(48px, 10vw, 78px)
+        clamp(26px, 7vw, 52px)
+        clamp(48px, 10vw, 78px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
     }
 
-    .sparkle--tl {
+    /* Полукруглый вырез сверху (цвет фона страницы) */
+    .timing-card::before {
+      content: "";
       position: absolute;
-      top: 6px;
-      left: 8px;
+      top: 0;
+      left: 50%;
+      width: clamp(84px, 26vw, 128px);
+      height: clamp(42px, 13vw, 64px);
+      background: #ffffff;
+      border-radius: 0 0 999px 999px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
     }
 
-    .venue-script {
-      font-family: 'Marck Script', cursive;
-      font-size: clamp(0.85rem, 2.8vw, 1.15rem);
-      color: #4a4b42;
-      margin-top: 2px;
+    /* Полукруглый вырез снизу */
+    .timing-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: clamp(84px, 26vw, 128px);
+      height: clamp(42px, 13vw, 64px);
+      background: #ffffff;
+      border-radius: 999px 999px 0 0;
+      transform: translate(-50%, 50%);
+      pointer-events: none;
     }
 
-    .venue-title {
+    /* Заголовок TIMING / ТАЙМИНГ ДНЯ */
+    .timing-title {
+      width: 100%;
+      text-align: center;
       font-family: 'Cormorant', Georgia, serif;
       font-weight: 400;
-      font-size: clamp(1.05rem, 3.8vw, 1.6rem);
-      line-height: 1.15;
       text-transform: uppercase;
-      color: #2b2c25;
-    }
-
-    .venue-title span {
-      display: block;
-      text-transform: none;
-      font-size: 0.92em;
-      margin-top: 2px;
-    }
-
-    .venue-address {
-      font-family: 'Montserrat', system-ui, sans-serif;
-      font-size: clamp(0.68rem, 2.2vw, 0.9rem);
-      line-height: 1.4;
-      font-weight: 400;
-      color: #2b2c25;
-    }
-
-    .venue-address span {
-      display: block;
-      font-weight: 300;
-      color: #4c4d45;
-    }
-
-    .venue-btn {
-      display: inline-block;
-      margin-top: clamp(4px, 1vw, 8px);
-      padding: clamp(7px, 1.8vw, 11px) clamp(10px, 2.8vw, 18px);
-      background: #707541;
-      color: #ffffff;
-      text-decoration: none;
-      font-family: 'Cormorant', Georgia, serif;
-      font-size: clamp(0.72rem, 2.4vw, 1rem);
-      letter-spacing: 0.04em;
+      font-size: clamp(1.7rem, 6.2vw, 3.3rem);
+      letter-spacing: 0.08em;
       line-height: 1.1;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      transition: background-color 0.3s ease, transform 0.3s ease;
-      white-space: nowrap;
+      color: #f5f5f3;
+      margin-bottom: clamp(22px, 5vw, 40px);
     }
 
-    .venue-btn:hover {
-      background: #5f6436;
-      transform: translateY(-1px);
+    /* Список событий */
+    .timing-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(16px, 3.4vw, 26px);
+      padding-left: clamp(4px, 2vw, 14px);
+    }
+
+    .timing-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .timing-time {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 400;
+      font-size: clamp(0.98rem, 2.9vw, 1.25rem);
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .timing-desc {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.82rem, 2.4vw, 1.02rem);
+      letter-spacing: 0.015em;
+      color: #c9c9c6;
+      line-height: 1.35;
     }
 
     /* ================= АНИМАЦИИ ================= */
@@ -578,20 +630,56 @@
         heartPulse 1.5s ease-in-out calc(var(--i, 0) * 0.022s + 1.05s) infinite;
     }
 
-    /* Анимация нового блока локации */
-    .js .anim-venue-stage {
-      transform: scale(0.95) translateY(24px);
-      clip-path: inset(0 0 100% 0);
+    .js .anim-loc-title {
+      transform: translateY(18px);
     }
-    .js .anim-venue-stage.in-view {
-      animation: venueReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .js .anim-loc-title.in-view {
+      animation: fadeUpSmall 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .js .anim-venue-card {
-      transform: translateX(-26px);
+    .js .anim-loc-photo {
+      transform: scale(0.96) translateY(20px);
+      clip-path: inset(0 0 100% 0);
     }
-    .js .anim-venue-card.in-view {
-      animation: venueCardIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+    .js .anim-loc-photo.in-view {
+      animation: locPhotoReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    }
+
+    .js .anim-loc-info {
+      transform: translateY(18px);
+    }
+    .js .anim-loc-info.in-view {
+      animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+    }
+
+    .js .anim-loc-btn {
+      transform: translateY(16px);
+    }
+    .js .anim-loc-btn.in-view {
+      animation: fadeUpSmall 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+    }
+
+    /* Анимации блока тайминга */
+    .js .anim-timing-card {
+      transform: scale(0.95) translateY(26px);
+    }
+    .js .anim-timing-card.in-view {
+      animation: fadeScale 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .js .anim-timing-title {
+      transform: translateY(16px);
+    }
+    .js .anim-timing-title.in-view {
+      animation: fadeUpSmall 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    }
+
+    .js .anim-timing-item {
+      transform: translateX(-18px);
+    }
+    .js .anim-timing-item.in-view {
+      animation: timingItemIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 0.12s + 0.35s);
     }
 
     @keyframes revealLeftToRight {
@@ -630,6 +718,11 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
+    @keyframes fadeScale {
+      0% { opacity: 0; transform: scale(0.95) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
     @keyframes dayAppear {
       0% { opacity: 0; transform: translateY(8px) scale(0.92); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -646,10 +739,10 @@
       50% { transform: scale(1.15); }
     }
 
-    @keyframes venueReveal {
+    @keyframes locPhotoReveal {
       0% {
         opacity: 0;
-        transform: scale(0.95) translateY(24px);
+        transform: scale(0.96) translateY(20px);
         clip-path: inset(0 0 100% 0);
       }
       100% {
@@ -659,10 +752,10 @@
       }
     }
 
-    @keyframes venueCardIn {
+    @keyframes timingItemIn {
       0% {
         opacity: 0;
-        transform: translateX(-26px);
+        transform: translateX(-18px);
       }
       100% {
         opacity: 1;
@@ -687,8 +780,13 @@
       .js .anim-weekday,
       .js .anim-day,
       .js .anim-heart,
-      .js .anim-venue-stage,
-      .js .anim-venue-card {
+      .js .anim-loc-title,
+      .js .anim-loc-photo,
+      .js .anim-loc-info,
+      .js .anim-loc-btn,
+      .js .anim-timing-card,
+      .js .anim-timing-title,
+      .js .anim-timing-item {
         opacity: 1 !important;
         transform: none !important;
         clip-path: none !important;
@@ -845,42 +943,68 @@
 
   </main>
 
-  <!-- БЛОК МЕСТО ПРОВЕДЕНИЯ НА ЧЁРНОМ ФОНЕ -->
-  <section class="venue-section" aria-label="Место проведения">
-    <div class="venue-stage anim anim-venue-stage">
+  <!-- БЛОК ЛОКАЦИЯ НА БЕЛОМ ФОНЕ -->
+  <section class="location-section" aria-label="Локация">
+    <div class="location-inner">
 
-      <!-- Фото локации -->
-      <img
-        class="venue-photo"
-        src="Изображение 5.jpeg"
-        alt="Ресторан Maison La Prairie"
-      >
+      <h2 class="location-title anim anim-loc-title">Локация</h2>
 
-      <!-- Белая карточка поверх фото -->
-      <div class="venue-card anim anim-venue-card">
-        <div class="venue-card-inner">
-          <span class="sparkle sparkle--tl" aria-hidden="true">✦</span>
+      <div class="location-photo-wrap anim anim-loc-photo">
+        <img
+          class="location-photo"
+          src="Изображение 11.jpeg"
+          alt="Ресторан Novo"
+        >
+      </div>
 
-          <div class="venue-script">локация</div>
+      <div class="anim anim-loc-info">
+        <div class="location-name">Ресторан Novo</div>
+        <div class="location-address">
+          Адрес: г. Санкт-Петербург,<br>
+          ул. Кленовая, д. 17, лит. Б
+        </div>
+      </div>
 
-          <h3 class="venue-title">
-            РЕСТОРАН
-            <span>Maison La Prairie</span>
-          </h3>
+      <a
+        class="location-btn anim anim-loc-btn"
+        href="https://yandex.ru/maps/?text=Санкт-Петербург,%20ул.%20Кленовая,%2017"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Смотреть на карте</a>
 
-          <div class="venue-address">
-            <span>по адресу</span>
-            Вересковая, 12
-          </div>
+    </div>
+  </section>
 
-          <span class="sparkle" aria-hidden="true">✦</span>
+  <!-- НОВЫЙ БЛОК: ТАЙМИНГ ДНЯ -->
+  <section class="timing-section" aria-label="Тайминг дня">
+    <div class="timing-card anim anim-timing-card">
 
-          <a
-            class="venue-btn"
-            href="https://yandex.ru/maps/?text=Вересковая,%2012"
-            target="_blank"
-            rel="noopener noreferrer"
-          >построить маршрут</a>
+      <h2 class="timing-title anim anim-timing-title">Тайминг дня</h2>
+
+      <div class="timing-list">
+        <div class="timing-item anim anim-timing-item" style="--i:0">
+          <div class="timing-time">15:30</div>
+          <div class="timing-desc">Сбор гостей и приветственный фуршет</div>
+        </div>
+
+        <div class="timing-item anim anim-timing-item" style="--i:1">
+          <div class="timing-time">16:00</div>
+          <div class="timing-desc">Церемония бракосочетания</div>
+        </div>
+
+        <div class="timing-item anim anim-timing-item" style="--i:2">
+          <div class="timing-time">17:30</div>
+          <div class="timing-desc">Фотосессия и живая музыка</div>
+        </div>
+
+        <div class="timing-item anim anim-timing-item" style="--i:3">
+          <div class="timing-time">18:30</div>
+          <div class="timing-desc">Праздничный банкет</div>
+        </div>
+
+        <div class="timing-item anim anim-timing-item" style="--i:4">
+          <div class="timing-time">22:30</div>
+          <div class="timing-desc">Завершение вечера и фейерверк</div>
         </div>
       </div>
 

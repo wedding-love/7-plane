@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Алексей &amp; Ирина — 11 сентября 2027</title>
 
-  <!-- Cormorant: тонкий высококонтрастный шрифт с засечками (обычный + курсив)
-       Montserrat: светлый современный гротеск для текста и чисел -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -29,46 +27,65 @@
       text-rendering: optimizeLegibility;
     }
 
-    /* ================= ФОТО (чуть крупнее, без отступов) ================= */
+    /* ================= ПЕРВЫЙ ЭКРАН: ФОТО + ИМЕНА + ДАТА ================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Арка с фото: занимает всю ширину и основную высоту первого экрана */
     .photo-arch-wrap {
+      position: relative;
       width: 100%;
       max-width: 100vw;
+      flex: 1 1 auto;
+      min-height: 58vh;
+      min-height: 58dvh;
       overflow: hidden;
-      border-radius: 0 0 50% 50% / 0 0 34% 34%;
+      border-radius: 0 0 50% 50% / 0 0 26% 26%;
       background: #1a1a1a;
       line-height: 0;
     }
 
     .arch-photo {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
-      max-width: 100vw;
-      height: auto;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      /* Увеличиваем фото внутри маски, чтобы оно стало чуть крупнее */
-      transform: scale(1.07);
-      transform-origin: center 32%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 36%;
+      /* Ещё большее приближение фото */
+      transform: scale(1.08);
+      transform-origin: center 36%;
       filter: grayscale(100%) contrast(1.06);
       user-select: none;
       -webkit-user-drag: none;
     }
 
-    /* ================= ОСНОВНОЙ КОНТЕЙНЕР ================= */
-    .invite-content {
+    /* Подпись под фото внутри первого экрана */
+    .hero-caption {
       width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
+      max-width: 1200px;
+      flex-shrink: 0;
       padding:
-        clamp(22px, 5vw, 52px)
-        clamp(16px, 4.5vw, 40px)
-        max(56px, env(safe-area-inset-bottom));
+        clamp(14px, 2.5vw, 28px)
+        clamp(10px, 3vw, 32px)
+        max(clamp(18px, 3vw, 34px), env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: clamp(14px, 2.8vw, 26px);
+      gap: clamp(8px, 1.4vw, 14px);
+      background: #ffffff;
     }
 
     /* ================= ИМЕНА И ДАТА ================= */
@@ -81,17 +98,17 @@
       line-height: 1.05;
     }
 
-    /* Имена — ещё крупнее */
+    /* Имена пары — максимально крупные */
     .names-line {
-      font-size: clamp(1.55rem, 7.2vw, 5.4rem);
-      letter-spacing: 0.08em;
-      padding-left: 0.08em;
+      font-size: clamp(2.1rem, 9.6vw, 6.8rem);
+      letter-spacing: 0.06em;
+      padding-left: 0.06em;
       color: #1b1b1b;
     }
 
     .names-line .amp {
       color: #555555;
-      padding: 0 0.04em;
+      padding: 0 0.03em;
     }
 
     .date-line {
@@ -101,10 +118,26 @@
       color: #3c3c3c;
     }
 
+    /* ================= ОСНОВНОЙ КОНТЕНТ НИЖЕ ПЕРВОГО ЭКРАНА ================= */
+    .invite-content {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding:
+        clamp(20px, 4vw, 44px)
+        clamp(16px, 4.5vw, 40px)
+        max(56px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: clamp(14px, 2.8vw, 26px);
+    }
+
     /* ================= НОВЫЙ БЛОК: ЗАГОЛОВОК ================= */
     .heading-block {
       width: 100%;
-      margin-top: clamp(34px, 6.5vw, 72px);
+      margin-top: clamp(30px, 6vw, 64px);
       display: flex;
       justify-content: center;
     }
@@ -160,20 +193,23 @@
       line-height: 0.95;
     }
 
-    /* «сентябрь»: тот же шрифт, что и основной, просто чуть курсив */
+    /* «СЕНТЯБРЬ» — тот же шрифт и стиль, что у «Дорогие родные!» */
     .calendar-month {
       position: absolute;
       left: 50%;
-      top: 53%;
+      top: 52%;
       transform: translate(-50%, -50%);
       font-family: 'Cormorant', Georgia, serif;
-      font-style: italic;
       font-weight: 300;
-      font-size: clamp(2.6rem, 8.8vw, 5rem);
-      letter-spacing: 0.02em;
+      font-style: normal;
+      text-transform: uppercase;
+      font-size: clamp(1.85rem, 6.4vw, 4rem);
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
       color: #1c1c1c;
       white-space: nowrap;
       pointer-events: none;
+      line-height: 1;
     }
 
     .calendar-weekdays {
@@ -301,7 +337,7 @@
       animation-delay: calc(var(--i, 0) * 0.025s);
     }
 
-    /* Сердце: сначала всплывает, потом бесконечно пульсирует */
+    /* Сердце: появляется и затем бесконечно пульсирует */
     .js .anim-heart {
       transform: scale(0.2);
       opacity: 0;
@@ -395,12 +431,12 @@
       }
     }
 
-    /* На узких экранах сохраняем одну строку имён */
-    @media (max-width: 380px) {
+    /* На очень узких экранах корректируем, чтобы имена не ломались */
+    @media (max-width: 360px) {
       .names-line {
-        font-size: clamp(1.25rem, 6.4vw, 1.55rem);
-        letter-spacing: 0.05em;
-        padding-left: 0.05em;
+        font-size: clamp(1.65rem, 8.8vw, 2rem);
+        letter-spacing: 0.04em;
+        padding-left: 0.04em;
       }
       .date-line {
         letter-spacing: 0.16em;
@@ -428,24 +464,26 @@
 </head>
 <body>
 
-  <!-- Статичное фото на всю ширину, чуть крупнее внутри арки -->
-  <div class="photo-arch-wrap">
-    <img
-      class="arch-photo"
-      src="Изображение 2.jpeg"
-      alt="Алексей и Ирина"
-    >
-  </div>
+  <!-- ПЕРВЫЙ ЭКРАН: фото + имена + дата на всю высоту экрана -->
+  <section class="hero">
+    <div class="photo-arch-wrap">
+      <img
+        class="arch-photo"
+        src="Изображение 2.jpeg"
+        alt="Алексей и Ирина"
+      >
+    </div>
 
+    <div class="hero-caption">
+      <h1 class="names-line anim anim-names">Алексей <span class="amp">&amp;</span> Ирина</h1>
+      <div class="date-line anim anim-date">11 сентября 2027</div>
+    </div>
+  </section>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
   <main class="invite-content">
 
-    <!-- Имена в одну строку, крупнее -->
-    <h1 class="names-line anim anim-names">Алексей <span class="amp">&amp;</span> Ирина</h1>
-
-    <!-- Дата -->
-    <div class="date-line anim anim-date">11 сентября 2027</div>
-
-    <!-- Отдельный блок: заголовок -->
+    <!-- Новый блок: заголовок с отступом -->
     <div class="heading-block anim anim-heading-block">
       <h2 class="invite-heading">Дорогие родные!</h2>
     </div>
@@ -462,7 +500,7 @@
 
       <div class="calendar-hero anim anim-cal-hero">
         <div class="calendar-year" aria-hidden="true">2027</div>
-        <div class="calendar-month">сентябрь</div>
+        <div class="calendar-month">Сентябрь</div>
       </div>
 
       <div class="calendar-weekdays" aria-hidden="true">

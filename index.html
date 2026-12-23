@@ -14,7 +14,7 @@
       --white: #ffffff;
       --black: #141414;
       --muted: #7a7a7a;
-      --line-soft: #9a9a9a;
+      --line-soft: #a9a9a9;
     }
 
     * {
@@ -462,7 +462,7 @@
       transform: translateY(-1px);
     }
 
-    /* ================= НОВЫЙ БЛОК: ТАЙМИНГ ДНЯ (РЕДАКЦИОННЫЙ СТИЛЬ С ЛИНИЕЙ) ================= */
+    /* ================= БЛОК: ПРОГРАММА ДНЯ ================= */
     .timing-section {
       width: 100%;
       background: var(--white);
@@ -475,7 +475,7 @@
     }
 
     .timing-inner {
-      width: min(92vw, 460px);
+      width: min(92vw, 480px);
       position: relative;
       display: flex;
       flex-direction: column;
@@ -485,49 +485,32 @@
       box-shadow: none;
     }
 
-    /* Шапка TIMING + полупрозрачная рукописная подпись */
     .timing-header {
-      position: relative;
       align-self: center;
-      margin-bottom: clamp(18px, 4vw, 34px);
-      padding: 0 10px;
+      margin-bottom: clamp(20px, 4.5vw, 38px);
+      text-align: center;
     }
 
     .timing-title {
       font-family: 'Cormorant', Georgia, serif;
       font-weight: 300;
       text-transform: uppercase;
-      font-size: clamp(1.85rem, 6.4vw, 3.4rem);
-      letter-spacing: 0.08em;
-      line-height: 1;
+      font-size: clamp(1.65rem, 5.6vw, 3.4rem);
+      letter-spacing: 0.12em;
+      line-height: 1.2;
       color: var(--black);
       text-align: center;
     }
 
-    .timing-script {
-      position: absolute;
-      right: clamp(-36px, -8vw, -18px);
-      bottom: clamp(-10px, -2vw, -4px);
-      font-family: 'Marck Script', cursive;
-      font-size: clamp(0.95rem, 3vw, 1.45rem);
-      color: #cfcfcf;
-      transform: rotate(-8deg);
-      pointer-events: none;
-      user-select: none;
-      white-space: nowrap;
-    }
-
-    /* Контейнер таймлайна с плавной линией */
     .timing-timeline {
       position: relative;
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: clamp(26px, 6vw, 52px);
-      padding: clamp(6px, 1.5vw, 12px) 0;
+      gap: clamp(24px, 5.5vw, 46px);
+      padding: clamp(8px, 2vw, 16px) 0;
     }
 
-    /* Тонкая изогнутая линия-путь на фоне */
     .timing-line {
       position: absolute;
       inset: 0;
@@ -543,32 +526,30 @@
       stroke: var(--line-soft);
       stroke-width: 0.85;
       stroke-linecap: round;
-      opacity: 0.55;
+      opacity: 0.5;
       vector-effect: non-scaling-stroke;
     }
 
-    /* События тайминга — чередуются справа/слева */
     .timing-item {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       display: flex;
       flex-direction: column;
-      max-width: 72%;
-      text-align: left;
+      max-width: 70%;
+      background: var(--white);
+      padding: clamp(6px, 1.5vw, 10px) clamp(8px, 2vw, 14px);
     }
 
     .timing-item--right {
       align-self: flex-end;
       align-items: flex-end;
       text-align: right;
-      padding-right: clamp(4px, 1.5vw, 12px);
     }
 
     .timing-item--left {
       align-self: flex-start;
       align-items: flex-start;
       text-align: left;
-      padding-left: clamp(4px, 1.5vw, 12px);
     }
 
     .timing-time {
@@ -585,7 +566,7 @@
       font-family: 'Cormorant', Georgia, serif;
       font-weight: 300;
       text-transform: uppercase;
-      font-size: clamp(1.05rem, 3.8vw, 1.75rem);
+      font-size: clamp(1.02rem, 3.6vw, 1.65rem);
       letter-spacing: 0.06em;
       line-height: 1.15;
       color: var(--black);
@@ -599,7 +580,7 @@
       line-height: 1.45;
       letter-spacing: 0.01em;
       color: #3f3f3f;
-      max-width: 20em;
+      max-width: 22em;
     }
 
     /* ================= БЛОК ДРЕСС-КОД ================= */
@@ -615,7 +596,7 @@
     }
 
     .dresscode-inner {
-      width: min(94vw, 540px);
+      width: min(94vw, 560px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -643,7 +624,6 @@
       margin-bottom: clamp(20px, 4vw, 32px);
     }
 
-    /* 5 цветных кругов */
     .palette {
       display: flex;
       align-items: center;
@@ -683,17 +663,15 @@
       margin-bottom: clamp(18px, 3.2vw, 28px);
     }
 
-    /* Карусель с центральным выпуклым фото и тонкими стрелками */
     .refs-carousel {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: clamp(8px, 2vw, 16px);
-      margin-bottom: clamp(16px, 2.8vw, 24px);
+      margin-bottom: clamp(10px, 2vw, 16px);
     }
 
-    /* Тонкие стрелки */
     .ref-arrow {
       appearance: none;
       border: 0;
@@ -729,7 +707,6 @@
       stroke-linejoin: round;
     }
 
-    /* Сцена карусели */
     .refs-stage {
       position: relative;
       flex: 1 1 auto;
@@ -740,6 +717,7 @@
       justify-content: center;
     }
 
+    /* Боковые фото: цветные, чёткие, без засветки */
     .ref-slide {
       position: absolute;
       top: 50%;
@@ -750,7 +728,7 @@
       background: var(--black);
       border-radius: 3px;
       transform: translate(-50%, -50%) scale(0.84);
-      opacity: 0.42;
+      opacity: 1;
       z-index: 1;
       transition:
         transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
@@ -765,35 +743,48 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
+      filter: none;
       user-select: none;
       -webkit-user-drag: none;
     }
 
-    /* Центральное фото — крупнее, чётче и с мягким объёмом */
+    /* Центральное фото — крупнее и с мягкой тенью */
     .ref-slide.is-center {
       left: 50%;
       transform: translate(-50%, -50%) scale(1);
       opacity: 1;
       z-index: 3;
-      box-shadow: 0 16px 34px rgba(20, 20, 20, 0.18);
+      box-shadow: 0 18px 38px rgba(20, 20, 20, 0.22);
     }
 
-    /* Боковые фото */
+    /* Боковые фото — полноцветные, не засвеченные */
     .ref-slide.is-left {
       left: 22%;
-      transform: translate(-50%, -50%) scale(0.82);
-      opacity: 0.45;
+      transform: translate(-50%, -50%) scale(0.84);
+      opacity: 1;
       z-index: 1;
+      box-shadow: 0 8px 18px rgba(20, 20, 20, 0.12);
     }
 
     .ref-slide.is-right {
       left: 78%;
-      transform: translate(-50%, -50%) scale(0.82);
-      opacity: 0.45;
+      transform: translate(-50%, -50%) scale(0.84);
+      opacity: 1;
       z-index: 1;
+      box-shadow: 0 8px 18px rgba(20, 20, 20, 0.12);
     }
 
-    /* Точки-индикаторы */
+    /* Подсказка «листайте вправо или влево» */
+    .refs-swipe-hint {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.7rem, 2vw, 0.84rem);
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: clamp(10px, 2vw, 16px);
+    }
+
     .refs-dots {
       display: flex;
       align-items: center;
@@ -908,7 +899,6 @@
       animation: fadeUpSmall 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
     }
 
-    /* Тайминг: заголовок и последовательные события */
     .js .anim-timing-header {
       transform: translateY(16px);
     }
@@ -931,7 +921,6 @@
       animation-delay: calc(var(--i, 0) * 0.22s + 0.25s);
     }
 
-    /* Дресс-код */
     .js .anim-dc-title {
       transform: translateY(16px);
     }
@@ -1271,69 +1260,62 @@
     </div>
   </section>
 
-  <!-- БЛОК ТАЙМИНГ ДНЯ (ПО НОВОМУ РЕФЕРЕНСУ) -->
-  <section class="timing-section" aria-label="Тайминг дня">
+  <!-- БЛОК: ПРОГРАММА ДНЯ -->
+  <section class="timing-section" aria-label="Программа дня">
     <div class="timing-inner">
 
       <div class="timing-header anim anim-timing-header">
-        <h2 class="timing-title">TIMING</h2>
-        <span class="timing-script" aria-hidden="true">тайминг</span>
+        <h2 class="timing-title">Программа дня</h2>
       </div>
 
       <div class="timing-timeline">
-        <!-- Тонкая изгибающаяся линия-путь -->
-        <svg class="timing-line anim anim-timing-line" viewBox="0 0 400 980" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M 280 30
-                   C 325 68, 342 112, 300 158
-                   C 252 210, 316 260, 308 322
-                   C 300 386, 190 360, 122 420
-                   C 56 476, 144 522, 218 570
-                   C 296 620, 284 690, 210 745
-                   C 134 802, 128 860, 178 955" />
+        <svg class="timing-line anim anim-timing-line" viewBox="0 0 400 1020" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 292 28
+                   C 340 72, 350 124, 304 170
+                   C 250 224, 314 286, 310 352
+                   C 306 418, 186 392, 118 454
+                   C 52 514, 146 562, 224 612
+                   C 304 664, 292 742, 212 798
+                   C 132 854, 130 918, 182 1005" />
         </svg>
 
-        <!-- 15:30 справа -->
         <div class="timing-item timing-item--right anim anim-timing-item" style="--i:0">
-          <div class="timing-time">15:30</div>
-          <div class="timing-event">Сбор гостей</div>
+          <div class="timing-time">14:00</div>
+          <div class="timing-event">Встреча гостей</div>
           <div class="timing-desc">
-            Время пролетит незаметно за игристым и общением с другими гостями
+            Добро пожаловать на наш праздник! Лёгкие напитки, музыка и приятные разговоры
           </div>
         </div>
 
-        <!-- 16:00 слева -->
         <div class="timing-item timing-item--left anim anim-timing-item" style="--i:1">
-          <div class="timing-time">16:00</div>
-          <div class="timing-event">Выездная церемония</div>
+          <div class="timing-time">15:00</div>
+          <div class="timing-event">Церемония бракосочетания</div>
           <div class="timing-desc">
-            Время приготовить носовые платочки для трогательного момента
+            Самый трогательный момент дня, когда мы скажем друг другу главные слова
           </div>
         </div>
 
-        <!-- 17:30 справа -->
         <div class="timing-item timing-item--right anim anim-timing-item" style="--i:2">
-          <div class="timing-time">17:30</div>
-          <div class="timing-event">Фотосессия и живая музыка</div>
+          <div class="timing-time">16:30</div>
+          <div class="timing-event">Праздничный ужин</div>
           <div class="timing-desc">
-            Самое время для искренних улыбок, объятий и красивых кадров
+            Время тёплых тостов, поздравлений и изысканных блюд от шеф-повара
           </div>
         </div>
 
-        <!-- 18:30 слева -->
         <div class="timing-item timing-item--left anim anim-timing-item" style="--i:3">
           <div class="timing-time">18:30</div>
-          <div class="timing-event">Праздничный банкет</div>
+          <div class="timing-event">Первый танец и торт</div>
           <div class="timing-desc">
-            Ужин, тёплые тосты и слова, которые захочется сохранить
+            Почувствуем вместе ритм вечера и попробуем наш свадебный торт
           </div>
         </div>
 
-        <!-- 22:30 справа -->
         <div class="timing-item timing-item--right anim anim-timing-item" style="--i:4">
-          <div class="timing-time">22:30</div>
-          <div class="timing-event">Завершение вечера</div>
+          <div class="timing-time">21:00</div>
+          <div class="timing-event">Финальный аккорд</div>
           <div class="timing-desc">
-            Финальный танец и праздничный фейерверк в честь нашей семьи
+            Танцы до ночи, искренние улыбки и яркий фейерверк в честь нашей семьи
           </div>
         </div>
       </div>
@@ -1351,7 +1333,6 @@
         Мы будем очень рады, если вы поддержите цветовую гамму праздника:
       </p>
 
-      <!-- 5 цветов -->
       <div class="palette" aria-label="Цветовая гамма праздника">
         <span class="palette-circle swatch-brown anim anim-dc-circle" style="--i:0" title="Коричневый"></span>
         <span class="palette-circle swatch-beige anim anim-dc-circle" style="--i:1" title="Бежевый"></span>
@@ -1364,7 +1345,6 @@
         Для удобства подобрали референсы
       </p>
 
-      <!-- Карусель с центральным выпуклым фото и тонкими стрелками -->
       <div class="refs-carousel anim anim-dc-refs">
         <button type="button" class="ref-arrow" id="refPrev" aria-label="Предыдущее фото">
           <svg viewBox="0 0 48 16" aria-hidden="true">
@@ -1373,13 +1353,13 @@
         </button>
 
         <div class="refs-stage" id="refsStage">
-          <div class="ref-slide is-left" id="slideLeft">
+          <div class="ref-slide is-left">
             <img id="imgLeft" src="" alt="Референс образа">
           </div>
-          <div class="ref-slide is-center" id="slideCenter">
+          <div class="ref-slide is-center">
             <img id="imgCenter" src="" alt="Референс образа">
           </div>
-          <div class="ref-slide is-right" id="slideRight">
+          <div class="ref-slide is-right">
             <img id="imgRight" src="" alt="Референс образа">
           </div>
         </div>
@@ -1391,7 +1371,10 @@
         </button>
       </div>
 
-      <!-- Точки -->
+      <p class="refs-swipe-hint anim anim-dc-dots">
+        листайте вправо или влево
+      </p>
+
       <div class="refs-dots anim anim-dc-dots" id="refsDots" aria-label="Индикаторы референсов"></div>
 
     </div>

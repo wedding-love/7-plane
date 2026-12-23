@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Алексей &amp; Ирина — 9 сентября 2027</title>
+  <title>Алексей &amp; Ирина — 11 сентября 2027</title>
 
+  <!-- Cormorant: тонкий контрастный шрифт с засечками
+       Bad Script: тонкий каллиграфический курсив с кириллицей для «сентябрь»
+       Montserrat: современный светлый гротеск для текста и чисел -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500&family=Marck+Script&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -42,7 +45,7 @@
       -webkit-user-drag: none;
     }
 
-    /* ================= ОБЩИЙ КОНТЕЙНЕР ================= */
+    /* ================= ОСНОВНОЙ КОНТЕЙНЕР ================= */
     .invite-content {
       width: 100%;
       max-width: 920px;
@@ -55,7 +58,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: clamp(18px, 3.5vw, 34px);
+      gap: clamp(14px, 2.8vw, 26px);
     }
 
     /* ================= ИМЕНА И ДАТА ================= */
@@ -87,16 +90,22 @@
       color: #3c3c3c;
     }
 
-    /* ================= ЗАГОЛОВОК ================= */
+    /* ================= НОВЫЙ БЛОК: ЗАГОЛОВОК ================= */
+    .heading-block {
+      width: 100%;
+      margin-top: clamp(32px, 6.5vw, 68px); /* заметный отступ как у нового блока */
+      display: flex;
+      justify-content: center;
+    }
+
     .invite-heading {
       font-family: 'Cormorant', Georgia, serif;
       font-weight: 300;
       text-transform: uppercase;
       font-size: clamp(1.45rem, 5vw, 3.1rem);
       letter-spacing: 0.12em;
-      line-height: 1.22;
+      line-height: 1.2;
       color: #1f1f1f;
-      margin-top: clamp(4px, 1vw, 10px);
     }
 
     /* ================= ТЕКСТ ПРИГЛАШЕНИЯ ================= */
@@ -104,16 +113,17 @@
       font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
       font-weight: 300;
       font-size: clamp(0.86rem, 2.3vw, 1.15rem);
-      line-height: 1.65;
+      line-height: 1.68;
       letter-spacing: 0.015em;
       color: #2b2b2b;
-      max-width: 34em;
+      max-width: 36em;
+      margin-top: clamp(2px, 1vw, 8px);
     }
 
     /* ================= КАЛЕНДАРЬ ================= */
     .calendar {
       width: min(94vw, 520px);
-      margin-top: clamp(6px, 2vw, 16px);
+      margin-top: clamp(18px, 4vw, 36px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -126,7 +136,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: clamp(8px, 2vw, 18px);
+      margin-bottom: clamp(10px, 2.2vw, 20px);
       line-height: 1;
     }
 
@@ -135,21 +145,25 @@
       font-weight: 300;
       font-size: clamp(4.6rem, 16vw, 9.2rem);
       letter-spacing: 0.04em;
-      color: #d9d9d9;
+      color: #dcdcdc;
       user-select: none;
       line-height: 0.95;
     }
 
+    /* Тонкий каллиграфический месяц (завитки, без жирности) */
     .calendar-month {
       position: absolute;
       left: 50%;
-      top: 55%;
-      transform: translate(-50%, -50%);
-      font-family: 'Marck Script', cursive;
-      font-size: clamp(2.3rem, 7.6vw, 4.4rem);
+      top: 54%;
+      transform: translate(-50%, -50%) rotate(-3deg);
+      font-family: 'Bad Script', 'Cormorant', cursive;
+      font-weight: 400;
+      font-size: clamp(2.5rem, 8.2vw, 4.8rem);
+      letter-spacing: 0.02em;
       color: #1c1c1c;
       white-space: nowrap;
       pointer-events: none;
+      -webkit-text-stroke: 0.2px #1c1c1c; /* аккуратная тонкая прорисовка */
     }
 
     /* Дни недели */
@@ -184,7 +198,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: clamp(26px, 6vw, 42px);
+      min-height: clamp(28px, 6.4vw, 44px);
       font-family: 'Montserrat', system-ui, sans-serif;
       font-weight: 300;
       font-size: clamp(0.85rem, 2.3vw, 1.2rem);
@@ -196,20 +210,19 @@
       pointer-events: none;
     }
 
-    /* Выделение даты 9 — чёрное сердце */
+    /* Выделение даты 11 — чёрное пульсирующее сердце */
     .day.highlight {
       z-index: 1;
     }
 
     .day.highlight .heart-bg {
       position: absolute;
-      width: clamp(30px, 7.2vw, 46px);
-      height: auto;
+      inset: 0;
+      margin: auto;
+      width: clamp(32px, 7.6vw, 48px);
+      height: clamp(30px, 7.1vw, 45px);
       fill: #111111;
       z-index: 0;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
       pointer-events: none;
     }
 
@@ -220,8 +233,7 @@
       font-weight: 400;
     }
 
-    /* ================= АНИМАЦИИ ================= */
-    /* Применяются только при включённом JS (.js на html), чтобы без JS всё было видно */
+    /* ================= АНИМАЦИИ ПОЯВЛЕНИЯ ================= */
     .js .anim {
       opacity: 0;
     }
@@ -241,28 +253,29 @@
       clip-path: inset(0 0 0 100%);
     }
     .js .anim-date.in-view {
-      animation: revealRightToLeft 1.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+      animation: revealRightToLeft 1.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
     }
 
-    /* 3. Заголовок: мягкое появление снизу */
-    .js .anim-heading {
-      transform: translateY(22px);
+    /* 3. Новый блок «Дорогие родные!» — отдельная плавная анимация */
+    .js .anim-heading-block {
+      transform: translateY(26px);
+      clip-path: inset(0 0 100% 0);
     }
-    .js .anim-heading.in-view {
-      animation: fadeUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .js .anim-heading-block.in-view {
+      animation: headingReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* 4. Текст приглашения */
+    /* 4. Основной текст приглашения */
     .js .anim-text {
-      transform: translateY(20px);
+      transform: translateY(22px);
     }
     .js .anim-text.in-view {
       animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
     }
 
-    /* 5. Календарь: блок года и месяца */
+    /* 5. Календарь: год и месяц */
     .js .anim-cal-hero {
-      transform: scale(0.96) translateY(16px);
+      transform: scale(0.95) translateY(16px);
     }
     .js .anim-cal-hero.in-view {
       animation: fadeScale 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -283,17 +296,19 @@
     }
     .js .anim-day.in-view {
       animation: dayAppear 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.028s);
+      animation-delay: calc(var(--i, 0) * 0.025s);
     }
 
-    /* 8. Сердце с датой 9: всплывает с лёгким overshoot */
+    /* 8. Сердце: сначала всплывает, затем бесконечно пульсирует */
     .js .anim-heart {
-      transform: translate(-50%, -50%) scale(0.2);
+      transform: scale(0.2);
       opacity: 0;
+      transform-origin: center;
     }
     .js .anim-heart.in-view {
-      animation: heartPop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.028s + 0.15s);
+      animation:
+        heartPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 0.025s + 0.15s) forwards,
+        heartPulse 1.5s ease-in-out calc(var(--i, 0) * 0.025s + 1.05s) infinite;
     }
 
     @keyframes revealLeftToRight {
@@ -322,6 +337,19 @@
       }
     }
 
+    @keyframes headingReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(26px);
+        clip-path: inset(0 0 100% 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
     @keyframes fadeUp {
       0% { opacity: 0; transform: translateY(22px); }
       100% { opacity: 1; transform: translateY(0); }
@@ -333,7 +361,7 @@
     }
 
     @keyframes fadeScale {
-      0% { opacity: 0; transform: scale(0.96) translateY(16px); }
+      0% { opacity: 0; transform: scale(0.95) translateY(16px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
@@ -345,11 +373,24 @@
     @keyframes heartPop {
       0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.2);
+        transform: scale(0.2);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.12);
       }
       100% {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
+        transform: scale(1);
+      }
+    }
+
+    @keyframes heartPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.14);
       }
     }
 
@@ -368,7 +409,7 @@
       .js .anim,
       .js .anim-names,
       .js .anim-date,
-      .js .anim-heading,
+      .js .anim-heading-block,
       .js .anim-text,
       .js .anim-cal-hero,
       .js .anim-weekday,
@@ -378,9 +419,6 @@
         transform: none !important;
         clip-path: none !important;
         animation: none !important;
-      }
-      .day.highlight .heart-bg {
-        transform: translate(-50%, -50%) !important;
       }
     }
   </style>
@@ -400,17 +438,18 @@
     <h1 class="names-line anim anim-names">Алексей <span class="amp">&amp;</span> Ирина</h1>
 
     <!-- Дата -->
-    <div class="date-line anim anim-date">9 сентября 2027</div>
+    <div class="date-line anim anim-date">11 сентября 2027</div>
 
-    <!-- Заголовок -->
-    <h2 class="invite-heading anim anim-heading">
-      Дорогие родные<br>и близкие
-    </h2>
+    <!-- Новый блок: заголовок с отступом и отдельной анимацией -->
+    <div class="heading-block anim anim-heading-block">
+      <h2 class="invite-heading">Дорогие родные!</h2>
+    </div>
 
     <!-- Текст приглашения одним абзацем -->
     <p class="invite-text anim anim-text">
-      С огромной радостью и большой любовью приглашаем вас разделить с нами
-      трогательный и важный момент нашей жизни — день нашей свадьбы.
+      В этот особенный и волнительный для нас день мы хотим быть окружены
+      самыми дорогими людьми и от всего сердца приглашаем вас разделить с нами
+      радость создания нашей семьи, теплоту объятий и счастье этого торжества.
     </p>
 
     <!-- Календарь: сентябрь 2027 -->
@@ -436,29 +475,30 @@
         <div class="day empty" aria-hidden="true"></div>
         <div class="day empty" aria-hidden="true"></div>
 
-        <!-- 1..30 -->
+        <!-- 1..5 -->
         <div class="day anim anim-day" style="--i:1">1</div>
         <div class="day anim anim-day" style="--i:2">2</div>
         <div class="day anim anim-day" style="--i:3">3</div>
         <div class="day anim anim-day" style="--i:4">4</div>
         <div class="day anim anim-day" style="--i:5">5</div>
 
+        <!-- 6..12, где 11 — суббота, выделена сердцем -->
         <div class="day anim anim-day" style="--i:6">6</div>
         <div class="day anim anim-day" style="--i:7">7</div>
         <div class="day anim anim-day" style="--i:8">8</div>
+        <div class="day anim anim-day" style="--i:9">9</div>
+        <div class="day anim anim-day" style="--i:10">10</div>
 
-        <!-- Выделенная дата 9 с сердцем -->
-        <div class="day highlight anim anim-day" style="--i:9">
-          <svg class="heart-bg anim anim-heart" style="--i:9" viewBox="0 0 32 30" aria-hidden="true">
+        <div class="day highlight anim anim-day" style="--i:11">
+          <svg class="heart-bg anim anim-heart" style="--i:11" viewBox="0 0 32 30" aria-hidden="true">
             <path d="M16 29 C16 29 2 19.5 2 10.5 C2 5.8 5.8 2 10.5 2 C13.2 2 15.1 3.4 16 5.3 C16.9 3.4 18.8 2 21.5 2 C26.2 2 30 5.8 30 10.5 C30 19.5 16 29 16 29 Z"/>
           </svg>
-          <span class="day-num">9</span>
+          <span class="day-num">11</span>
         </div>
 
-        <div class="day anim anim-day" style="--i:10">10</div>
-        <div class="day anim anim-day" style="--i:11">11</div>
         <div class="day anim anim-day" style="--i:12">12</div>
 
+        <!-- 13..19 -->
         <div class="day anim anim-day" style="--i:13">13</div>
         <div class="day anim anim-day" style="--i:14">14</div>
         <div class="day anim anim-day" style="--i:15">15</div>
@@ -467,6 +507,7 @@
         <div class="day anim anim-day" style="--i:18">18</div>
         <div class="day anim anim-day" style="--i:19">19</div>
 
+        <!-- 20..26 -->
         <div class="day anim anim-day" style="--i:20">20</div>
         <div class="day anim anim-day" style="--i:21">21</div>
         <div class="day anim anim-day" style="--i:22">22</div>
@@ -475,6 +516,7 @@
         <div class="day anim anim-day" style="--i:25">25</div>
         <div class="day anim anim-day" style="--i:26">26</div>
 
+        <!-- 27..30 -->
         <div class="day anim anim-day" style="--i:27">27</div>
         <div class="day anim anim-day" style="--i:28">28</div>
         <div class="day anim anim-day" style="--i:29">29</div>
@@ -505,7 +547,6 @@
 
       items.forEach((el) => observer.observe(el));
     } else {
-      // Fallback для старых браузеров
       items.forEach((el) => el.classList.add('in-view'));
     }
   </script>
